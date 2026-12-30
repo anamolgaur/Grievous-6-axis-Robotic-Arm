@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grievous, a robot arm project</title>
+<meta name="description" content="A personal project to design and build a six-axis robot arm from scratch: the design, the code, a live 3D simulator and the progress so far.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Grievous, a robot arm project">
+<meta property="og:description" content="A personal project to design and build a six-axis robot arm from scratch: the design, the code, a live 3D simulator and the progress so far.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/img/share.jpg">
+<meta name="theme-color" content="#f5b400">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="name" href="/"><img src="/assets/favicon.svg" alt="">Grievous</a><nav aria-label="Main"><a href="/simulator/">Simulator</a><a href="/#timeline">Timeline</a><a href="/#files">Files</a><a href="/about/">About</a><a href="https://github.com/anamolgaur/grievous">GitHub</a></nav></div></header>
+<main>
+<section class="hero">
+<div class="arm" id="arm" data-src="/simulator/?embed&amp;only&amp;colour=White%20and%20black&amp;style=shade&amp;pose=Ready&amp;view=.42,.2,.88,1060&amp;at=78,190,0&amp;fit=1.15"><img src="/assets/img/hero.webp" width="1600" height="1000" alt="White and black six-axis robot arm with a two-finger gripper" fetchpriority="high"></div>
+<div class="say">
+<h1>Grievous</h1>
+<p>A personal project to design and build a six-axis robot arm from scratch, and to share everything along the way.</p>
+<div class="row"><a class="btn" href="/simulator/">Open the simulator</a><a class="btn line" href="#timeline">See the progress</a></div>
+<p style="font-size:17px"><b>Status:</b> <span id="status">Designed and simulated. Not built yet.</span></p>
+</div>
+<div class="poses" role="group" aria-label="Move the arm"><button type="button" aria-pressed="true">Ready</button><button type="button" aria-pressed="false">Reach out</button><button type="button" aria-pressed="false">Pick up</button><button type="button" aria-pressed="false">Fold up</button><button type="button" aria-pressed="false">Twist</button></div>
+</section>
+<section class="dark" style="padding-inline:max(5vw,16px)" aria-label="Key figures"><dl class="nums in">
+<div><dt>the lift I'm aiming for, in every position</dt><dd>300 g</dd></div>
+<div><dt>reach from the centre of the base to the grip</dt><dd>38 cm</dd></div>
+<div><dt>parts to 3D-print, about 800 g of plastic</dt><dd>28</dd></div>
+<div><dt>estimated cost of the other parts, before shipping</dt><dd>₹8,400</dd></div>
+</dl></section>
+<section class="band" id="project"><div class="in log">
+<h2>A project to learn from, not a product</h2>
+<div class="stack"><p>I started with an ESP32 board, some basic tools and no coding experience. The goal is a working six-axis arm, built as cheaply as I can, and a real understanding of the code, electronics, CAD and maths inside it.</p>
+<p>This site is the project's record. It shows the design as it stands today, what has been tested and what hasn't. Everything is open source, and nothing here is for sale.</p>
+<p><a href="/about/">More about the project</a></p></div>
+</div></section>
+<section class="band grey"><div class="in">
+<div class="lead"><h2>Move the design in your browser</h2><p>The simulator is the design itself, drawn in millimetres. Every motor, bearing, screw and wire is in it.</p></div>
+<a class="shot" href="/simulator/"><img src="/assets/img/simulator.webp" width="1440" height="900" loading="lazy" alt="The simulator: a yellow robot arm on a measuring grid beside a ruler, with a parts tree and toolbar. Opens the simulator."></a>
+<ul class="can">
+<li><b>Move every joint</b>Drag the handles on the arm, or play it through its poses.</li>
+<li><b>Hang a weight on it</b>See how hard each motor works, or cut the power and watch it drop.</li>
+<li><b>Look inside</b>Pull the arm apart, or slice through it to see the motors and bearings.</li>
+<li><b>Find any part</b>Click a row in the parts list to light it up on the arm.</li>
+</ul>
+</div></section>
+<section class="band"><div class="in split">
+<div class="exploded" id="apart" data-src="/simulator/?embed&amp;only&amp;colour=Red%20and%20black&amp;style=shade&amp;pose=Straight%20up&amp;apart=.42&amp;at=0,392,0&amp;view=.6,.2,.8,1640&amp;fit=.7&amp;spin=20"><img src="/assets/img/exploded.webp" width="1000" height="1400" loading="lazy" alt="The arm in red and black, pulled apart, from the base plate and its motor at the bottom to the gripper fingers at the top"></div>
+<div class="stack"><h2>Six axes, seven motors</h2>
+<p>The last column shows how much of its rated strength each motor needs in its worst position with 300 g in the gripper. The design keeps every one under half.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Joint</th><th>Motor</th><th>Range</th><th>Strength used</th></tr></thead><tbody>
+<tr><th scope="row">1 Base</th><td>MG996R<small>Swings the arm left and right</small></td><td>160°</td><td class="use"><small>Not calculated</small></td></tr>
+<tr><th scope="row">2 Shoulder</th><td>DS3240, with two springs<small>Lifts the whole arm</small></td><td>100°</td><td class="use">46%<span class="meter"><i style="width:46%"></i></span></td></tr>
+<tr><th scope="row">3 Elbow</th><td>DS3240, 270° version<small>Bends the forearm</small></td><td>153°</td><td class="use">42%<span class="meter"><i style="width:42%"></i></span></td></tr>
+<tr><th scope="row">4 Forearm</th><td>DS3218<small>Rolls the forearm</small></td><td>160°</td><td class="use">31%<span class="meter"><i style="width:31%"></i></span></td></tr>
+<tr><th scope="row">5 Wrist tilt</th><td>DS3218<small>Tilts the hand</small></td><td>140°</td><td class="use">33%<span class="meter"><i style="width:33%"></i></span></td></tr>
+<tr><th scope="row">6 Wrist spin</th><td>MG90S<small>Rolls the hand</small></td><td>160°</td><td class="use">12%<span class="meter"><i style="width:12%"></i></span></td></tr>
+<tr><th scope="row">Gripper</th><td>MG996R<small>Opens and closes</small></td><td>60°</td><td class="use"><small>Not calculated</small></td></tr>
+</tbody></table></div>
+<p class="small">These are calculations over more than 12,000 positions, not measurements on a real arm. Two small table clamps hold the base, because the arm would tip over when it reaches out.</p></div>
+</div></section>
+<section class="band" id="timeline"><div class="in log">
+<div class="stack"><h2>From one board to a working arm</h2><p>Each step gets added here as it happens, including the ones that go wrong. <span id="updated"></span></p></div>
+<ol class="time" id="steps"></ol>
+<noscript><p>The timeline needs JavaScript. You can also <a href="/data/timeline.json">read it as a file</a>.</p></noscript>
+</div></section>
+<section class="band gold" id="files"><div class="in">
+<div class="lead"><h2>Project files</h2><p>Everything made so far, free to study and change. Nobody has printed or assembled this arm yet, so treat the files as work in progress.</p></div>
+<div class="files">
+<a href="https://github.com/anamolgaur/grievous/blob/main/PARTS.md"><h3>Parts list</h3><p>What the design uses, how many of each, and what they cost when I looked. It's also in the simulator.</p></a>
+<a href="https://github.com/anamolgaur/grievous/tree/main/cad"><h3>CAD files</h3><p>The whole arm and all 28 printed parts as STEP files, for Onshape, Fusion, FreeCAD and other CAD programs.</p></a>
+<a href="https://github.com/anamolgaur/grievous/tree/main/firmware"><h3>Arduino code</h3><p>Moves all seven motors from the Serial Monitor, and can save and replay positions.</p></a>
+<a href="https://github.com/anamolgaur/grievous#wiring"><h3>Wiring</h3><p>Which motor goes to which ESP32 pin, and how to power them safely.</p></a>
+</div></div></section>
+</main>
+<footer><div class="in">
+<p>Grievous is open source under the MIT licence. This is a personal project shared for learning, and nothing here is for sale.</p>
+<nav aria-label="Footer"><a href="https://github.com/anamolgaur/grievous">GitHub</a><a href="/about/">About</a><a href="/simulator/">Simulator</a></nav>
+</div></footer>
+<script src="/assets/home.js"></script>
+</body>
+</html>

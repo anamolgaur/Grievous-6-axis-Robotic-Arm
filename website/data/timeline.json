@@ -1,0 +1,85 @@
+{
+  "note": "Edit this file to update the timeline. state is done, now or next. Leave date empty for steps that haven't happened yet.",
+  "updated": "2026-12-30",
+  "status": "Designed and simulated. Not built yet.",
+  "steps": [
+    {
+      "state": "done",
+      "date": "2026-12-05",
+      "title": "An ESP32 and some basic tools",
+      "text": "The project starts with one microcontroller board and no coding experience."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Cardboard is out, 3D printing is in",
+      "text": "The first plan used cardboard and small servos. It became an arm with 3D-printed parts, designed for this project."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "First full 3D model",
+      "text": "Every part drawn in real millimetres, with the motors, bearings, wiring and power supply in place."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Redesigned to lift 300 g",
+      "text": "The earlier version could comfortably lift about 80 g at full stretch. Stronger motors, two shoulder springs and a hand bearing raised the design to 300 g in every position checked."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Named Grievous and made open source",
+      "text": "The design, the code and this website share one repository."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Clamps instead of bolts",
+      "text": "The base got two feet for small table clamps, so the arm can go on any table without drilling it."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "CAD files",
+      "text": "The whole arm and each of the 28 printed parts are now STEP files, with holes for the screws. No part has been test-printed yet."
+    },
+    {
+      "state": "now",
+      "date": "",
+      "title": "First servo, in a simulator",
+      "text": "Writing the code that turns one servo to three angles, before buying any motors."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "One real servo on its own power supply",
+      "text": "Learning voltage, current and why the grounds must join."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "First printed part",
+      "text": "A bracket that a servo actually fits. This also shows how much clearance the other parts need."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "One joint, tested with a known weight",
+      "text": "Predict the weight that stalls the motor, then measure it. This is the first real check of the lift calculations."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "Two joints, then three with a gripper",
+      "text": "Draw on paper, then pick up an eraser and put it on a mark."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "The full six-axis arm",
+      "text": "Print it, wire it, clamp it down and find out if it lifts 300 g."
+    }
+  ]
+}

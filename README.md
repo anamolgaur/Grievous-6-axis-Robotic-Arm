@@ -1,6 +1,8 @@
-<img src="website/assets/favicon.svg" width="96" alt="Grievous icon: a letter G shaped like a robot arm with a gripper">
+<p align="center">
+  <img src="website/assets/favicon.svg" width="96" alt="Grievous icon: a letter G shaped like a robot arm with a gripper">
+</p>
 
-# Grievous
+<h1 align="center">Grievous</h1>
 
 A personal project to design and build a six-axis robot arm from scratch, and to
 share everything along the way. The arm is 3D-printed, runs on an ESP32 and is
@@ -38,8 +40,8 @@ joint, pull the arm apart, cut it open and hang a weight on it.
 To run the website on your own computer, install Python 3, then:
 
 ```sh
-git clone https://github.com/anamolgaur/grievous.git
-cd grievous/website
+git clone https://github.com/anamolgaur/Grievous.git
+cd Grievous/website
 python3 -m http.server 8000
 ```
 

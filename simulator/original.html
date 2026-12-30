@@ -328,7 +328,7 @@ add(root,S0,'print','Base slab','The heavy foot. Clamp its two feet to the edge 
    ...[-1,1].flatMap(s=>[exZ(P([[-46,3.6],[-31.2,3.6],[-31.2,32.8],[-38,32.8],[-38,18,2]],.5),...(s<0?[-9.8,-2.5]:[2.5,9.8])),exZ(P([[25.6,3.6],[17.6,18,2],[17.6,32.8],[10.9,32.8],[10.9,3.6]],.5),...(s<0?[-9.8,-3.5]:[3.5,9.8]))])],[0,0,0],DARK);
 // two G-clamps hold the feet to the edge of a table; the drawing assumes a 25 mm thick top
 add(root,S0,'hard','Table clamps','Two 50 mm G-clamps that hold the base to the edge of a table. Without them the arm can tip over when it reaches out with a weight.',[-40,38].flatMap(x=>[
-  ...col(0x7d858d,at(exX([[84,8],[84,14,2],[100,19,3],[124,19,7],[124,-46,7],[100,-46,3],[86,-42,2],[86,-34],[106,-34,4],[114,-30,3],[114,4,3],[104,8,4]],-5,5,.6,[],.8),x,0,0)),
+  ...col(0x7d858d,at(exX([[84,8],[84,14,2],[100,19,3],[124,19,7],[124,-46,7],[100,-46,3],[86,-42,2],[86,-34],[106,-34,4],[114,-30,3],[114,11.6,2],[104,11.6,1],[101,8,1]],-5,5,.6,[],.8),x,0,0)),
   raw(at(cyl(3.9,-68,-27,20),x,0,94)),raw(at(cyl(5.6,-46.5,-33.5,20),x,0,94)),at(cyl(8,-28,-25,28),x,0,94),raw(at(cyl(1.6,-20,20,14).rotateZ(PI/2),x,-64,94))]),[0,30,70],{...M,size:'50 mm opening',grams:.01,facts:{Buy:'50 mm (2 inch) G-clamp, or C-clamp','Fits a table':'up to about 35 mm thick'}});
 const m1=add(root,S0,'big','Base motor','An MG996R. It turns the whole arm left and right. Gravity doesn\'t load it, because it turns flat.',move(servo(true),0,49,0),[0,48,0],BIG);
 add(root,S0,'hard','Base motor screws','Four screws through the motor\'s ears into the posts.',move(earScrews(true),0,49,0),[0,78,0],M);

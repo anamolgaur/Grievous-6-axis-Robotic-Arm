@@ -66,7 +66,7 @@ swap("'My price estimate'", "'Price is an estimate'", page.count("'My price esti
 swap("My price estimate.", "Price is an estimate.", page.count("My price estimate."))
 swap("grip limit are my estimates", "grip limit are estimates")
 
-swap('<span id="bomT"></span>', '<span id="bomT"></span><a href="https://github.com/anamolgaur/grievous/blob/main/PARTS.md" target="_blank" rel="noopener">Open on GitHub</a>')
+swap('<span id="bomT"></span>', '<span id="bomT"></span><a href="https://github.com/anamolgaur/Grievous/blob/main/PARTS.md" target="_blank" rel="noopener">Open on GitHub</a>')
 
 # 4. /simulator/#parts opens the parts list, and ?embed shows the arm, for the home page.
 swap("const start=d=>{(d.v||[])", """if(new URLSearchParams(location.search).has('embed')){const q=new URLSearchParams(location.search);

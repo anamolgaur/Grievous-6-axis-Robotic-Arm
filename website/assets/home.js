@@ -1,36 +1,44 @@
-// The live arms on the home page, and the timeline from /data/timeline.json.
+// The two films on the home page, and the timeline from /data/timeline.json.
 {
-  // Loads the simulator in its "embed" form and swaps it in for the still picture.
-  const live = (box, title) => new Promise(done => {
-    const f = document.createElement('iframe');
-    f.title = title;
-    f.tabIndex = -1;
-    f.src = box.dataset.src;
-    addEventListener('message', e => {
-      if (e.source !== f.contentWindow || e.data !== 'arm ready') return;    // no WebGL: the picture stays
-      setTimeout(() => { box.classList.add('live'); done(m => f.contentWindow.postMessage(m, '*')); }, 300);
-    });
-    box.append(f);
-  });
-  const arm = document.getElementById('arm'), poses = document.querySelectorAll('.poses button');
-  let ready = null;
-  const wake = () => ready ??= live(arm, 'Live 3D model of the arm');
-  poses.forEach(b => b.onclick = async () => {
-    poses.forEach(x => x.setAttribute('aria-pressed', x === b));
-    (await wake())({ pose: b.textContent });
-  });
-  // Phones only load this one when a pose is tapped.
-  if (matchMedia('(min-width:901px) and (pointer:fine)').matches) addEventListener('load', wake);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Fetches a film and swaps it in for the picture underneath once it can play.
+  const film = box => {
+    const v = box.querySelector('video');
+    v.addEventListener('playing', () => box.classList.add('live'));
+    v.addEventListener('seeked', () => box.classList.add('live'));
+    // The whole file is fetched first, so jumping between poses never waits for the network.
+    let got = null;
+    const load = () => got ??= fetch(v.dataset.src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { v.src = URL.createObjectURL(b); }, () => { v.src = v.dataset.src; });
+    return { v, load, play: () => load().then(() => v.play()).catch(() => {}) };
+  };
+  // Each film plays only while it is on screen.
+  const onScreen = (f, wanted) => new IntersectionObserver(([x]) => {
+    if (still) return;
+    if (x.isIntersecting && wanted()) f.play(); else if (!x.isIntersecting) f.v.pause();
+  }, { rootMargin: '150px' }).observe(f.v);
 
-  // The pulled-apart arm loads when it comes near the screen, and turns only while it is visible.
-  const apart = document.getElementById('apart');
-  let turn = null, seen = false;
-  const watch = new IntersectionObserver(([x]) => {
-    seen = x.isIntersecting;
-    if (seen && !turn) (turn = live(apart, 'The arm pulled apart, slowly turning')).then(send => send({ turning: seen }));
-    else turn?.then(send => send({ turning: seen }));
-  }, { rootMargin: '200px' });
-  watch.observe(apart);
+  // hero.mp4 goes Ready, pose, Ready for each pose in turn, 2.9 seconds each: 0.9 to move, 0.8 to hold, 0.9 to return.
+  const SEG = 2.9, UP = 1.2, HOME = 2.65;
+  const arm = film(document.getElementById('arm')), v = arm.v, buttons = [...document.querySelectorAll('.poses button')];
+  let goal = null, wait = 0;                                   // goal: the chosen pose, or null while the film just plays
+  const mark = n => buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  const step = () => {
+    cancelAnimationFrame(wait);
+    const seg = Math.floor(v.currentTime / SEG) % 4, t = v.currentTime % SEG;
+    if (goal === null) mark(t > .45 && t < 2.2 ? seg + 1 : 0);
+    else if (goal === 0 ? t >= HOME || t < .06 : seg + 1 === goal && t >= UP - .1 && t < 1.6) return v.pause();
+    else if (goal && (t >= HOME || (t < .06 && seg + 1 !== goal))) v.currentTime = (goal - 1) * SEG + .07;
+    if (!v.paused) wait = requestAnimationFrame(step);
+  };
+  v.addEventListener('play', step);
+  onScreen(arm, () => goal === null);
+  buttons.forEach((b, i) => b.onclick = () => {
+    goal = i; mark(i);
+    if (still) { arm.load().then(() => { v.currentTime = i ? (i - 1) * SEG + UP : 0; }); return; }
+    v.defaultPlaybackRate = v.playbackRate = 1.5; arm.play();
+  });
+
+  onScreen(film(document.getElementById('apart')), () => true);
 }
 {
   const list = document.getElementById('steps'), when = d => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

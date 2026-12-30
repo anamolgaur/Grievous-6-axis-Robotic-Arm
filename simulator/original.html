@@ -136,8 +136,8 @@ const boot=()=>{
 const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z), RAD=Math.PI/180;
 const canvas=$('c'), renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.localClippingEnabled=true;
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputEncoding=T.sRGBEncoding; renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.outputEncoding=T.sRGBEncoding; renderer.shadowMap.enabled=true; renderer.shadowMap.autoUpdate=false; renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(32,1,10,20000);
 const orbit=new T.OrbitControls(cam,canvas); orbit.enableDamping=true; orbit.maxDistance=12000; orbit.minDistance=80;
 {const room=new T.Scene(), lamp=(w,h,x,y,z,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)};
@@ -145,7 +145,7 @@ const orbit=new T.OrbitControls(cam,canvas); orbit.enableDamping=true; orbit.max
   lamp(16,10,2,18,4,5);lamp(6,22,-18,3,6,3.2);lamp(5,20,18,5,2,3.6);lamp(18,5,0,4,-19,3);lamp(10,4,8,6,18,1.6);
   const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(room,.03).texture;pm.dispose()}
 scene.add(new T.HemisphereLight(0xffffff,0x9aa0a6,.22));
-const sun=new T.DirectionalLight(0xffffff,.8); sun.position.set(300,1100,800); sun.castShadow=true; {const n=innerWidth<900?2048:Math.min(4096,renderer.capabilities.maxTextureSize);sun.shadow.mapSize.set(n,n)};
+const sun=new T.DirectionalLight(0xffffff,.8); sun.position.set(300,1100,800); sun.castShadow=true; {sun.shadow.mapSize.set(2048,2048)};
 Object.assign(sun.shadow.camera,{left:-700,right:700,top:1100,bottom:-500,far:3500}); sun.shadow.bias=-.0004;sun.shadow.normalBias=.6;sun.shadow.radius=2.2; scene.add(sun);
 orbit.maxPolarAngle=1.54;                                      // never look from under the bench
 const flat=(g,m,y,o)=>{const f=new T.Mesh(g,m);f.rotation.x=-Math.PI/2;f.position.y=y;f.renderOrder=o;scene.add(f);return f};
@@ -955,13 +955,16 @@ const stand=()=>{if(!ruler.visible){pointer.visible=false;return}j6.g.localToWor
   if(e>=.02)spot.set(-330,0,-300);else{let best=!taken(spot.x,spot.z)&&stood&&Math.hypot(spot.x-o1.x,spot.z-o1.z)>70?cost(spot.x,spot.z)-14:1e9;const X=o1.x,Z=o1.z;for(let d=78;d<430;d+=16)for(let q=0;q<24;q++){const x=X+Math.cos(q*PI/12)*d,z=Z+Math.sin(q*PI/12)*d,c=taken(x,z)?1e9:cost(x,z);if(c<best){best=c;spot.set(x,0,z)}}}
   if(!stood||still){ruler.position.copy(spot);stood=true}else if(ruler.position.distanceToSquared(spot)>.05){ruler.position.lerp(spot,.22);dirty=true}
   pointer.visible=e<.02&&o1.y<=RUL;if(pointer.visible){const p=pointer.geometry.attributes.position;p.setXYZ(0,o1.x,o1.y,o1.z);p.setXYZ(1,ruler.position.x,o1.y,ruler.position.z);p.needsUpdate=true}};
-let was=0;const lastC=V(0,0,0);
+const shade={};let was=0;const lastC=V(0,0,0);
 const tick=t=>{const dt=Math.min(.05,(t-was)/1000);was=t;
   if(playing&&goal==null){seek(clockT+dt);if(clockT>=END)stop()}
   if(goal!=null){const d=goal-e,s=still?1:dt*.9;setE(Math.abs(d)<=s?goal:e+Math.sign(d)*s);if(e===goal){goal=null;card();sync()}}
   if(goal==null&&J.some(j=>j.to!=null)){J.forEach(j=>{if(j.to==null)return;const d=j.to-j.v,s=still?999:dt*70;j.v=Math.abs(d)<=s?j.to:j.v+Math.sign(d)*s;if(j.v===j.to)j.to=null;label(j)});pose();if(sel?.wires)card()}
   if(settle(dt)){place();relay=dirty=true;report()}
-  drive(dt);if(ride)dirty=dirty||cam.position.distanceToSquared(lastC)>1e-6;else orbit.update();lastC.copy(cam.position);if(dirty){dirty=false;if(relay){relay=false;lay()}ruler.visible=showing.Ruler;stand();ruler.rotation.y=Math.atan2(cam.position.x-ruler.position.x,cam.position.z-ruler.position.z);{j6.g.localToWorld(o1.set(0,84,10));high=o1.y;mark.visible=e<.02&&high<=RUL;mark.position.y=Math.max(0,high);gripAt.copy(o1)}scene.updateMatrixWorld();hang();const shown=ride?J.filter(j=>j.ui.visible):[];shown.forEach(j=>j.ui.visible=false);renderer.render(scene,cam);shown.forEach(j=>j.ui.visible=true);{const n=performance.now();if(n-pace.t<400){pace.s+=n-pace.t;if(++pace.n>=24){if(pace.s/pace.n>45&&pace.q<2){pace.q++;renderer.setPixelRatio(pace.q===1?Math.min(devicePixelRatio,1.25):1);sun.shadow.mapSize.set(2048,2048);sun.shadow.map?.dispose();sun.shadow.map=null;size()}pace.s=pace.n=0}}pace.t=n} /* slow computer: draw a little less sharply */ tags();triad();$('xyz').textContent=`Gripper  X ${Math.round(gripAt.x)}  Y ${Math.round(high)}  Z ${Math.round(gripAt.z)} mm`;
+  drive(dt);if(ride)dirty=dirty||cam.position.distanceToSquared(lastC)>1e-6;else orbit.update();lastC.copy(cam.position);if(dirty){dirty=false;if(relay){relay=false;lay()}ruler.visible=showing.Ruler;stand();ruler.rotation.y=Math.atan2(cam.position.x-ruler.position.x,cam.position.z-ruler.position.z);{j6.g.localToWorld(o1.set(0,84,10));high=o1.y;mark.visible=e<.02&&high<=RUL;mark.position.y=Math.max(0,high);gripAt.copy(o1)}scene.updateMatrixWorld();hang();const shown=ride?J.filter(j=>j.ui.visible):[];shown.forEach(j=>j.ui.visible=false);
+    {const c=cam.matrixWorld.elements.join(),k=J.map(j=>j.x.toFixed(2)).join()+e.toFixed(4)+ruler.position.x.toFixed(1)+ruler.position.z.toFixed(1);
+    if(k!==shade.k||c===shade.c||!shade.t)renderer.shadowMap.needsUpdate=true;else{clearTimeout(shade.w);shade.w=setTimeout(()=>dirty=true,160)}shade.k=k;shade.c=c;shade.t=1}
+    renderer.render(scene,cam);shown.forEach(j=>j.ui.visible=true);{const n=performance.now();if(n-pace.t<400){pace.s+=n-pace.t;if(++pace.n>=12){if(pace.s/pace.n>30&&pace.q<3){pace.q++;renderer.setPixelRatio(Math.min(devicePixelRatio,[1.5,1,.8,.6][pace.q]));if(pace.q>1){const n=pace.q===2?1024:512;sun.shadow.mapSize.set(n,n);sun.shadow.map?.dispose();sun.shadow.map=null;renderer.shadowMap.needsUpdate=true}shade.t=0;size()}pace.s=pace.n=0}}pace.t=n} /* slow computer: draw a little less sharply */ tags();triad();$('xyz').textContent=`Gripper  X ${Math.round(gripAt.x)}  Y ${Math.round(high)}  Z ${Math.round(gripAt.z)} mm`;
     const s=scaleNow();$('scale').textContent=s>.97&&s<1.03?'Now showing 1:1. One millimetre on the arm is one millimetre on your screen.':s<1?`Now showing about 1:${(1/s).toFixed(1)}, smaller than real.`:`Now showing about ${s.toFixed(1)}:1, larger than real.`}
   requestAnimationFrame(tick)};
 new ResizeObserver(size).observe($('stage'));

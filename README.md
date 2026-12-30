@@ -10,7 +10,7 @@ designed to lift 300 g in every position it can reach.
 
 This is a learning project. It isn't a product or a kit, and nothing here is for sale.
 
-![White and black six-axis robot arm on a yellow background](website/assets/img/share.jpg)
+![Yellow and blue six-axis robot arm turning on a dark background while it reaches, grips, stretches up, twists and folds](website/assets/img/arm-moving.webp)
 
 **Status: designed and simulated, not built yet.** The lift is calculated, no part
 has been test-printed, and the Arduino code hasn't run on a real board. Treat this
@@ -40,8 +40,8 @@ joint, pull the arm apart, cut it open and hang a weight on it.
 To run the website on your own computer, install Python 3, then:
 
 ```sh
-git clone https://github.com/anamolgaur/Grievous.git
-cd Grievous/website
+git clone https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm.git
+cd Grievous-6-axis-Robotic-Arm/website
 python3 -m http.server 8000
 ```
 

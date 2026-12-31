@@ -1,6 +1,6 @@
 {
   "note": "Edit this file to update the timeline. state is done, now or next. Leave date empty for steps that haven't happened yet.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "status": "Designed and simulated. Not built yet.",
   "steps": [
     {
@@ -58,6 +58,24 @@
       "text": "Computer stress tests showed that six printed parts could break if a motor jams or the hand gets knocked. They now have thicker walls, braces and more screws, and pass the same tests. The arm also turned out heavier than first estimated, so the balance springs were moved to keep the 300 g lift. This is still all on screen."
     },
     {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "Goal raised to 500 g",
+      "text": "The shoulder and elbow got much stronger motors, redrawn from the maker's own 3D file. The parts around them were redesigned and passed the same computer stress tests. Nothing has been printed yet."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "Every motor gets a current sensor",
+      "text": "The sensors show how hard each motor is working. That tells the arm when the gripper holds something and when a joint is stuck."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "Stronger base",
+      "text": "New stress tests showed that the base drum, table feet and turntable were too weak for 500 g. They are thicker now, and one steel bolt holds the turntable to its bearing. Nearly all the wiring uses plain jumper wires."
+    },
+    {
       "state": "now",
       "date": "",
       "title": "First servo, in a simulator",
@@ -91,7 +109,19 @@
       "state": "next",
       "date": "",
       "title": "The full six-axis arm",
-      "text": "Print it, wire it, clamp it down and find out if it lifts 300 g."
+      "text": "Print it, wire it, clamp it down and find out if it lifts 500 g."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "Later: a father arm",
+      "text": "A light, cheap arm moved by hand, with an angle sensor in each joint. Grievous copies what it does."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "Later: a camera and some AI",
+      "text": "A camera watches the table, and a computer learns to pick things up from recorded movements."
     }
   ]
 }

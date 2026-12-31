@@ -29,10 +29,10 @@
 <div class="poses" role="group" aria-label="Move the arm"><button type="button" aria-pressed="true">Ready</button><button type="button" aria-pressed="false">Reach out</button><button type="button" aria-pressed="false">Pick up</button><button type="button" aria-pressed="false">Fold up</button><button type="button" aria-pressed="false">Twist</button></div>
 </section>
 <section class="dark" style="padding-inline:max(5vw,16px)" aria-label="Key figures"><dl class="nums in">
-<div><dt>the lift I'm aiming for, in every position</dt><dd>300 g</dd></div>
-<div><dt>reach from the centre of the base to the grip</dt><dd>38 cm</dd></div>
-<div><dt>parts to 3D-print, about 950 g of plastic</dt><dd>29</dd></div>
-<div><dt>estimated cost of the other parts, before shipping</dt><dd>₹8,700</dd></div>
+<div><dt>the lift I'm aiming for, in every position</dt><dd>500 g</dd></div>
+<div><dt>reach from the centre of the base to the grip</dt><dd>40 cm</dd></div>
+<div><dt>parts to 3D-print, about 1.2 kg of plastic</dt><dd>29</dd></div>
+<div><dt>estimated cost of the other parts, before shipping</dt><dd>₹13,850</dd></div>
 </dl></section>
 <section class="band" id="project"><div class="in log">
 <h2>A project to learn from, not a product</h2>
@@ -53,17 +53,17 @@
 <section class="band"><div class="in split">
 <div class="exploded" id="apart"><img src="/assets/img/exploded.webp" width="750" height="1050" loading="lazy" alt="The arm in red and black, pulled apart, from the base plate and its motor at the bottom to the gripper fingers at the top"><video data-src="/assets/video/apart.mp4" width="750" height="1050" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div>
 <div class="stack"><h2>Six axes, seven motors</h2>
-<p>The last column shows how much of its rated strength each motor needs in its worst position with 300 g in the gripper. The design keeps every one under half.</p>
+<p>The last column shows how much of its rated strength each motor needs in its worst position with 500 g in the gripper. The design keeps every one at about half or less.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Joint</th><th>Motor</th><th>Range</th><th>Strength used</th></tr></thead><tbody>
 <tr><th scope="row">1 Base</th><td>MG996R<small>Swings the arm left and right</small></td><td>160°</td><td class="use"><small>Not calculated</small></td></tr>
-<tr><th scope="row">2 Shoulder</th><td>DS3240, with two springs<small>Lifts the whole arm</small></td><td>100°</td><td class="use">46%<span class="meter"><i style="width:46%"></i></span></td></tr>
-<tr><th scope="row">3 Elbow</th><td>DS3240, 270° version<small>Bends the forearm</small></td><td>153°</td><td class="use">42%<span class="meter"><i style="width:42%"></i></span></td></tr>
-<tr><th scope="row">4 Forearm</th><td>DS3218<small>Rolls the forearm</small></td><td>160°</td><td class="use">31%<span class="meter"><i style="width:31%"></i></span></td></tr>
-<tr><th scope="row">5 Wrist tilt</th><td>DS3218<small>Tilts the hand</small></td><td>140°</td><td class="use">33%<span class="meter"><i style="width:33%"></i></span></td></tr>
-<tr><th scope="row">6 Wrist spin</th><td>MG90S<small>Rolls the hand</small></td><td>160°</td><td class="use">12%<span class="meter"><i style="width:12%"></i></span></td></tr>
-<tr><th scope="row">Gripper</th><td>MG996R<small>Opens and closes</small></td><td>60°</td><td class="use"><small>Not calculated</small></td></tr>
+<tr><th scope="row">2 Shoulder</th><td>DS5160, with two springs<small>Lifts the whole arm</small></td><td>100°</td><td class="use">49%<span class="meter"><i style="width:49%"></i></span></td></tr>
+<tr><th scope="row">3 Elbow</th><td>DS5160, 270° version<small>Bends the forearm</small></td><td>153°</td><td class="use">38%<span class="meter"><i style="width:38%"></i></span></td></tr>
+<tr><th scope="row">4 Forearm</th><td>DS3218<small>Rolls the forearm</small></td><td>160°</td><td class="use">48%<span class="meter"><i style="width:48%"></i></span></td></tr>
+<tr><th scope="row">5 Wrist tilt</th><td>DS3218<small>Tilts the hand</small></td><td>140°</td><td class="use">52%<span class="meter"><i style="width:52%"></i></span></td></tr>
+<tr><th scope="row">6 Wrist spin</th><td>MG90S<small>Rolls the hand</small></td><td>160°</td><td class="use">23%<span class="meter"><i style="width:23%"></i></span></td></tr>
+<tr><th scope="row">Gripper</th><td>DS3218<small>Opens and closes</small></td><td>60°</td><td class="use"><small>Not calculated</small></td></tr>
 </tbody></table></div>
-<p class="small">These are calculations over more than 12,000 positions, not measurements on a real arm. Two small table clamps hold the base, because the arm would tip over when it reaches out.</p></div>
+<p class="small">These are calculations over more than 8,000 positions, not measurements on a real arm. Two small table clamps hold the base, because the arm would tip over when it reaches out.</p></div>
 </div></section>
 <section class="band" id="timeline"><div class="in log">
 <div class="stack"><h2>From one board to a working arm</h2><p>Each step gets added here as it happens, including the ones that go wrong. <span id="updated"></span></p></div>

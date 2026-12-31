@@ -57,11 +57,10 @@ swap_between('aria-label="Back to the Grievous website"><svg', "</svg>", 'aria-l
 # 3. Wording that only made sense for the first builder.
 swap("drawn from your own board", "drawn from the board used in this build")
 swap("The printed parts are my own design", "The printed parts are this project's own design")
-swap("when I checked", "on 30 December 2026")
 swap("each?inr(each):'Yours'", "each?inr(each):'Not priced'")
 swap("each?inr(n*each):'0'", "each?inr(n*each):''")
 swap("'','','You already have these'", "'','','Not in the total. A 30-pin ESP32 DevKit'")
-swap("'Reuse the ones from your robot car if you can spare them'", "'Not in the total'")
+swap("'A pack of 40. The arm uses 15, so use the ones from your robot car if you can spare them'", "'A pack of 40. The arm uses 15'")
 swap("'My price estimate'", "'Price is an estimate'", page.count("'My price estimate'"))
 swap("My price estimate.", "Price is an estimate.", page.count("My price estimate."))
 swap("grip limit are my estimates", "grip limit are estimates")

@@ -6,7 +6,7 @@
 
 A personal project to design and build a six-axis robot arm from scratch, and to
 share everything along the way. The arm is 3D-printed, runs on an ESP32 and is
-designed to lift 300 g in every position it can reach.
+designed to lift 500 g in every position it can reach.
 
 This is a learning project. It isn't a product or a kit, and nothing here is for sale.
 
@@ -21,13 +21,14 @@ as a design to study until the [timeline](website/data/timeline.json) says other
 | | |
 | --- | --- |
 | Axes | 6, plus a gripper |
-| Design load | 300 g (calculated) |
-| Reach | About 38 cm, from the centre of the base to the grip |
-| Printed parts | 29, about 950 g of plastic |
-| Weight | About 1.5 kg without the electronics (estimate) |
+| Design load | 500 g (calculated) |
+| Reach | About 40 cm, from the centre of the base to the grip |
+| Printed parts | 29, about 1.2 kg of plastic |
+| Weight | About 1.8 kg without the electronics (estimate) |
 | Controller | 30-pin ESP32 DevKit, no servo driver board |
-| Power | 5 V 10 A adapter |
-| Parts cost | About ₹8,700 before printing and shipping, on 30 December 2026 |
+| Power | 12 V 5 A adapter and a converter set to 6 V, for the motors only. The ESP32 runs from USB |
+| Sensors | Current of every motor (5 × INA219, 2 × ACS712) |
+| Parts cost | About ₹13,850 before printing and shipping, on 31 December 2026 |
 
 The full list, with quantities, prices and shops, is in [PARTS.md](PARTS.md) and in the
 simulator under **Parts List**.
@@ -52,19 +53,36 @@ Open <http://localhost:8000>. There is nothing to build or install.
 | Joint | Motor | ESP32 pin | Start angle | Allowed range |
 | --- | --- | --- | --- | --- |
 | 1 Base | MG996R, 180° | D25 | 90° | 10° to 170° |
-| 2 Shoulder | DS3240, 180° | D26 | 90° | 40° to 140° |
-| 3 Elbow | DS3240, 270° | D27 | 135° (straight) | 7° to 160° |
+| 2 Shoulder | DS5160, 180° | D26 | 90° | 40° to 140° |
+| 3 Elbow | DS5160, 270° | D27 | 135° (straight) | 10° to 160° |
 | 4 Forearm | DS3218, 180° | D18 | 90° | 10° to 170° |
 | 5 Wrist tilt | DS3218, 180° | D19 | 90° | 20° to 160° |
 | 6 Wrist spin | MG90S, 180° | D21 | 90° | 10° to 170° |
-| 7 Gripper | MG996R, 180° | D22 | 90° | 60° to 120° |
+| 7 Gripper | DS3218, 180° | D22 | 90° | 60° to 120° |
 
 - **Join the grounds.** Connect an ESP32 GND pin to the ground of the motor supply.
   Without it, the motors twitch or do nothing.
-- **Power the motors from the 5 V adapter**, through a terminal strip. Breadboard
+- **Power the motors from the converter's 6 V output**, through a terminal strip. Breadboard
   tracks are too thin for this current.
-- **Keep the adapter's 5 V away from every ESP32 pin** while the ESP32 is on USB.
+- **Set the converter to 6.0 V before connecting a motor.** Measure it with a multimeter,
+  because the adapter's 12 V would destroy the motors.
+- **Keep the 6 V away from every ESP32 pin.** The ESP32 gets its power from USB.
 - **Put a 1000 µF capacitor across the motor supply.** The striped leg goes to ground.
+
+### Sensors
+
+| Sensor | Its pins | ESP32 pins |
+| --- | --- | --- |
+| Base, forearm, wrist tilt and wrist spin (INA219) | SDA, SCL | D33, D32 |
+| Gripper (INA219) | SDA, SCL | D16, D17 |
+| Shoulder (ACS712, 20 A) | OUT | D34 |
+| Elbow (ACS712, 20 A) | OUT | D35 |
+
+Each motor's red wire goes through its own sensor on the way from the 6 V strip. The INA219
+boards run on 3.3 V. The four that share two wires need different addresses, set by joining
+the pads on the board: base 0x40 (none), forearm 0x41 (A0), wrist tilt 0x44 (A1) and wrist
+spin 0x45 (both). The ACS712 boards run on 5 V from the ESP32's VIN pin. They put out 2.5 V
+at no current and 0.1 V more or less for every amp. There is no code for the sensors yet.
 
 ## Arduino code
 

@@ -39,6 +39,11 @@ swap("https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js", "/simulato
 swap("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js", "/simulator/vendor/OrbitControls.js")
 swap_between('<link rel="stylesheet" href="https://fonts.googleapis.com', ">", '<link rel="stylesheet" href="/assets/fonts/fonts.css">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">')
 
+# Vercel Web Analytics: counts visits. The script only exists on the live site.
+swap("<title>Six-axis arm in 3D</title>", """<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Six-axis arm in 3D</title>""")
+
 # 2. Name and page details.
 swap("<title>Six-axis arm in 3D</title>", "<title>Grievous simulator</title>")
 swap_between('<meta name="claude:search"', ">", '<meta name="description" content="Move every joint of Grievous, an open-source six-axis robot arm, in your browser. Pull it apart, hang a weight on it and see how hard each motor works.">')
@@ -64,6 +69,8 @@ swap("'A pack of 40. The arm uses 15, so use the ones from your robot car if you
 swap("'My price estimate'", "'Price is an estimate'", page.count("'My price estimate'"))
 swap("My price estimate.", "Price is an estimate.", page.count("My price estimate."))
 swap("grip limit are my estimates", "grip limit are estimates")
+swap("I found no maker’s drawing for", "No maker’s drawing was found for")
+swap("This browser won't let the page read a controller here. Try the simulator on the Grievous website.", "This browser doesn't support game controllers. Try Chrome or Edge.")
 
 swap('<span id="bomT"></span>', '<span id="bomT"></span><a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/blob/main/PARTS.md" target="_blank" rel="noopener">Open on GitHub</a>')
 

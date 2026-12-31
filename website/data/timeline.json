@@ -76,6 +76,18 @@
       "text": "New stress tests showed that the base drum, table feet and turntable were too weak for 500 g. They are thicker now, and one steel bolt holds the turntable to its bearing. Nearly all the wiring uses plain jumper wires."
     },
     {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "A geared shoulder",
+      "text": "The shoulder motor now turns the arm through printed gears, and four springs instead of two carry more of the weight. In the hardest position the motor uses about a quarter of its rated strength, down from about half. The parts around it were thickened and tested again on screen."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "Game controller support",
+      "text": "The simulator can be driven with a controller. The right stick moves the claw and the rest of the arm follows."
+    },
+    {
       "state": "now",
       "date": "",
       "title": "First servo, in a simulator",

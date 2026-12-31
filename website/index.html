@@ -14,6 +14,8 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top"><div class="in"><a class="name" href="/"><img src="/assets/favicon.svg" alt="">Grievous</a><nav aria-label="Main"><a href="/simulator/">Simulator</a><a href="/#timeline">Timeline</a><a href="/#files">Files</a><a href="/about/">About</a><a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm">GitHub</a></nav></div></header>
@@ -31,8 +33,8 @@
 <section class="dark" style="padding-inline:max(5vw,16px)" aria-label="Key figures"><dl class="nums in">
 <div><dt>the lift I'm aiming for, in every position</dt><dd>500 g</dd></div>
 <div><dt>reach from the centre of the base to the grip</dt><dd>40 cm</dd></div>
-<div><dt>parts to 3D-print, about 1.2 kg of plastic</dt><dd>29</dd></div>
-<div><dt>estimated cost of the other parts, before shipping</dt><dd>₹13,850</dd></div>
+<div><dt>parts to 3D-print, about 1.4 kg of plastic</dt><dd>30</dd></div>
+<div><dt>estimated cost of the other parts, before shipping</dt><dd>₹14,150</dd></div>
 </dl></section>
 <section class="band" id="project"><div class="in log">
 <h2>A project to learn from, not a product</h2>
@@ -45,9 +47,9 @@
 <a class="shot" href="/simulator/"><img src="/assets/img/simulator.webp" width="1440" height="900" loading="lazy" alt="The simulator: a yellow robot arm on a measuring grid beside a ruler, with a parts tree and toolbar. Opens the simulator."></a>
 <ul class="can">
 <li><b>Move every joint</b>Drag the handles on the arm, or play it through its poses.</li>
+<li><b>Use a game controller</b>The right stick moves the claw, the left stick moves the camera, and X opens and closes the claw.</li>
 <li><b>Hang a weight on it</b>See how hard each motor works, or cut the power and watch it drop.</li>
-<li><b>Look inside</b>Pull the arm apart, or slice through it to see the motors and bearings.</li>
-<li><b>Find any part</b>Click a row in the parts list to light it up on the arm.</li>
+<li><b>Look inside</b>Pull the arm apart, slice through it, or click a row in the parts list to find that part.</li>
 </ul>
 </div></section>
 <section class="band"><div class="in split">
@@ -56,14 +58,14 @@
 <p>The last column shows how much of its rated strength each motor needs in its worst position with 500 g in the gripper. The design keeps every one at about half or less.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Joint</th><th>Motor</th><th>Range</th><th>Strength used</th></tr></thead><tbody>
 <tr><th scope="row">1 Base</th><td>MG996R<small>Swings the arm left and right</small></td><td>160°</td><td class="use"><small>Not calculated</small></td></tr>
-<tr><th scope="row">2 Shoulder</th><td>DS5160, with two springs<small>Lifts the whole arm</small></td><td>100°</td><td class="use">49%<span class="meter"><i style="width:49%"></i></span></td></tr>
-<tr><th scope="row">3 Elbow</th><td>DS5160, 270° version<small>Bends the forearm</small></td><td>153°</td><td class="use">38%<span class="meter"><i style="width:38%"></i></span></td></tr>
-<tr><th scope="row">4 Forearm</th><td>DS3218<small>Rolls the forearm</small></td><td>160°</td><td class="use">48%<span class="meter"><i style="width:48%"></i></span></td></tr>
+<tr><th scope="row">2 Shoulder</th><td>DS5160, with gears and four springs<small>Lifts the whole arm</small></td><td>100°</td><td class="use">26%<span class="meter"><i style="width:26%"></i></span></td></tr>
+<tr><th scope="row">3 Elbow</th><td>DS5160, 270° version<small>Bends the forearm</small></td><td>150°</td><td class="use">39%<span class="meter"><i style="width:39%"></i></span></td></tr>
+<tr><th scope="row">4 Forearm</th><td>DS3218<small>Rolls the forearm</small></td><td>160°</td><td class="use">49%<span class="meter"><i style="width:49%"></i></span></td></tr>
 <tr><th scope="row">5 Wrist tilt</th><td>DS3218<small>Tilts the hand</small></td><td>140°</td><td class="use">52%<span class="meter"><i style="width:52%"></i></span></td></tr>
-<tr><th scope="row">6 Wrist spin</th><td>MG90S<small>Rolls the hand</small></td><td>160°</td><td class="use">23%<span class="meter"><i style="width:23%"></i></span></td></tr>
+<tr><th scope="row">6 Wrist spin</th><td>MG90S<small>Rolls the hand</small></td><td>160°</td><td class="use">22%<span class="meter"><i style="width:22%"></i></span></td></tr>
 <tr><th scope="row">Gripper</th><td>DS3218<small>Opens and closes</small></td><td>60°</td><td class="use"><small>Not calculated</small></td></tr>
 </tbody></table></div>
-<p class="small">These are calculations over more than 8,000 positions, not measurements on a real arm. Two small table clamps hold the base, because the arm would tip over when it reaches out.</p></div>
+<p class="small">These are calculations over more than 13,000 positions, not measurements on a real arm. Two small table clamps hold the base, because the arm would tip over when it reaches out.</p></div>
 </div></section>
 <section class="band" id="timeline"><div class="in log">
 <div class="stack"><h2>From one board to a working arm</h2><p>Each step gets added here as it happens, including the ones that go wrong. <span id="updated"></span></p></div>
@@ -74,8 +76,8 @@
 <div class="lead"><h2>Project files</h2><p>Everything made so far, free to study and change. Nobody has printed or assembled this arm yet, so treat the files as work in progress.</p></div>
 <div class="files">
 <a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/blob/main/PARTS.md"><h3>Parts list</h3><p>What the design uses, how many of each, and what they cost when I looked. It's also in the simulator.</p></a>
-<a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/tree/main/cad"><h3>CAD files</h3><p>The whole arm and all 29 printed parts as STEP files, for Onshape, Fusion, FreeCAD and other CAD programs.</p></a>
-<a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/tree/main/firmware"><h3>Arduino code</h3><p>Moves all seven motors from the Serial Monitor, and can save and replay positions.</p></a>
+<a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/tree/main/cad"><h3>CAD files</h3><p>The whole arm and all 30 printed parts as STEP files, for Onshape, Fusion, FreeCAD and other CAD programs.</p></a>
+<a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/tree/main/firmware"><h3>Arduino code</h3><p>Moves all seven motors from the Serial Monitor, saves and replays positions, stops when a joint is stuck and feels when the gripper holds something.</p></a>
 <a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm#wiring"><h3>Wiring</h3><p>Which motor goes to which ESP32 pin, and how to power them safely.</p></a>
 </div></div></section>
 </main>

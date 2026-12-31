@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <title>Grievous simulator</title>
 <meta name="description" content="Move every joint of Grievous, an open-source six-axis robot arm, in your browser. Pull it apart, hang a weight on it and see how hard each motor works.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -108,14 +110,14 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--bg);border-radius
 <aside id="left"><div id="ltabs" role="tablist" aria-label="Side panel"><button role="tab" id="t2" aria-controls="p2" aria-selected="true">Parts</button><button role="tab" id="t0" aria-controls="p0" aria-selected="false">Joints</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">Load</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false">Display</button></div>
 <section role="tabpanel" id="p2" aria-labelledby="t2"><ul class="tree" id="list"></ul></section>
 <section role="tabpanel" id="p0" aria-labelledby="t0" hidden>
-<h2>Joints</h2><p class="note" style="margin:0 0 8px">Drag the white handles on the arm, or use these. The angles are the ones you'll type to the Arduino code. The middle is 90°, or 135° for the 270° elbow.</p><div id="joints"></div></section>
+<h2>Joints</h2><p class="note" style="margin:0 0 8px">Drag the white handles on the arm, or use these. The angles are the ones you'll type to the Arduino code. The middle is 90°, or 135° for the 270° elbow. The shoulder is geared, so its motor has to turn further than the angle shown here, and the other way round.</p><div id="joints"></div></section>
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
 <div id="sw"></div><label for="kg" class="pair"><b>Weight in the gripper</b><output id="kgo">0 g</output></label><input id="kg" type="range" min="0" max="700" step="10" value="0">
 <h2>How hard each motor works</h2><div id="bars"></div>
 <h2>In this position</h2><dl class="facts"><dt>Comfortable to lift</dt><dd id="okay"></dd><dt>Most it could hold</dt><dd id="most"></dd><dt>Base</dt><dd id="tips"></dd><dt>Arm weight</dt><dd id="mass"></dd></dl>
-<p class="note">Motor strength is the published stall figure at 5 to 6 V, and comfortable means half of it. Printed parts are weighed as PETG with 4 walls and 40% infill. How far the joints sag, how fast an unpowered arm falls and the grip limit are estimates. Cable weight is left out.</p></section>
+<p class="note">Motor strength is the published stall figure at 5 to 6 V, and comfortable means half of it. Printed parts are weighed as PETG with 4 walls and 40% infill, except the seven that print solid. How far the joints sag, how fast an unpowered arm falls and the grip limit are estimates. Cable weight is left out.</p></section>
 <section role="tabpanel" id="p1" aria-labelledby="t1" hidden><h2>Show</h2><div id="shows"></div><h2>Highlight one kind of part</h2><div class="grid" id="kinds"></div><h2>Camera</h2><div id="camSw"></div>
-<h2>About the sizes</h2><p class="note">Motor, bearing and adapter bodies use published sizes, and the two DS5160 motors follow the maker’s own 3D file. Small details on the other parts are typical values, so measure your own parts before you print. The printed parts are this project's own design for these motors, not the downloadable model, and nobody has built them yet.</p></section>
+<h2>About the sizes</h2><p class="note">The DS5160, DS3218 and MG90S motors, the bearings and the motor discs follow makers’ drawings. No maker’s drawing was found for the MG996R, the voltage converter or the small boards, so those use the sizes that shops list. Small details on the other parts are typical values, so measure your own parts before you print. The printed parts are this project's own design for these motors, not the downloadable model, and nobody has built them yet.</p></section>
 <div id="info" hidden><button id="shut" aria-label="Close">×</button><h2 id="iname"></h2><p id="iwhat"></p><dl id="idl"></dl></div></aside>
 <div id="stage"><canvas id="c" tabindex="0" aria-label="3D model of the robot arm with its electronics"></canvas><div id="tags"></div><canvas id="triad" width="192" height="192" aria-hidden="true"></canvas><p id="vname"></p>
 <div id="hud" role="toolbar" aria-label="View tools"></div><div id="cut" hidden><b>Cut</b><button data-cut="z" aria-pressed="true">Front</button><button data-cut="x" aria-pressed="false">Side</button><input id="cutr" type="range" min="-70" max="70" value="0" aria-label="Where to cut"><output id="cuto">0 mm</output></div>
@@ -123,7 +125,7 @@ kbd{font:inherit;border:1px solid var(--line);background:var(--bg);border-radius
 <div id="task"><div id="fly" hidden><div id="f0"><h2>Appearances</h2><div class="grid" id="paint"></div><h2 style="margin-top:16px">Scene</h2><div class="grid" id="scenes"></div></div>
 <div id="f1"><h2>Real size</h2><button id="life" aria-pressed="false" style="width:100%;border-color:var(--line)">Show at life size (1:1)</button><p id="scale" class="note"></p>
 <div id="cal" hidden><label for="calr">Hold a bank card against this bar and slide until they match. The card is 85.6 mm wide.</label><input id="calr" type="range" min="60" max="200" value="100"><div class="wide"><div id="card"></div></div></div></div>
-<div id="f2"><h2>Mouse and keys</h2><dl class="keys"><dt><kbd>Drag</kbd></dt><dd>Turn around the arm, even from below</dd><dt><kbd>Right drag</kbd></dt><dd>Slide sideways (two fingers on a phone)</dd><dt><kbd>Scroll</kbd></dt><dd>Zoom to where you point</dd><dt><kbd>Double click</kbd></dt><dd>Fly to a part</dd><dt><kbd>F</kbd></dt><dd>Zoom to fit</dd><dt><kbd>W A S D</kbd></dt><dd>Fly forward, left, back, right</dd><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Down and up (hold Shift to go faster)</dd><dt><kbd>Shift drag</kbd></dt><dd>Pull one part off the arm</dd></dl></div></div></div>
+<div id="f2"><h2>Mouse and keys</h2><dl class="keys"><dt><kbd>Drag</kbd></dt><dd>Turn around the arm, even from below</dd><dt><kbd>Right drag</kbd></dt><dd>Slide sideways (two fingers on a phone)</dd><dt><kbd>Scroll</kbd></dt><dd>Zoom to where you point</dd><dt><kbd>Double click</kbd></dt><dd>Fly to a part</dd><dt><kbd>F</kbd></dt><dd>Zoom to fit</dd><dt><kbd>W A S D</kbd></dt><dd>Fly forward, left, back, right</dd><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Down and up (hold Shift to go faster)</dd><dt><kbd>Shift drag</kbd></dt><dd>Pull one part off the arm</dd></dl><h2 style="margin-top:16px">Controller</h2><p class="note">Connect one by USB or Bluetooth, click on the 3D view and press any button. A list of what each button does then shows in the corner.</p></div></div></div>
 <footer id="foot"><div id="study" hidden><div class="run"><button id="play"></button><output id="clock"></output><button id="shut2" type="button" aria-label="Close the motion study" title="Close">×</button></div><div id="names"></div><div id="lanes"></div></div>
 <div id="bom" hidden><div class="run"><b>Parts list</b><span id="bomT"></span><a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm/blob/main/PARTS.md" target="_blank" rel="noopener">Open on GitHub</a><button id="shut3" type="button" aria-label="Close the parts list" title="Close">×</button></div><div class="wrap"><table><thead><tr><th>Part</th><th>Where it goes</th><th class="n">Quantity</th><th class="n">Each (₹)</th><th class="n">Total (₹)</th><th>Shop</th></tr></thead><tbody id="bomB"></tbody></table><p class="note">Prices were read on 30 and 31 December 2026 and include GST. Shipping is extra. Click a row to light up those parts on the arm.</p><h3 id="altH">If a part isn’t available</h3><table id="alt"><thead><tr><th>Instead of</th><th>Use</th><th>What to know</th><th class="n">Each (₹)</th><th>Shop</th></tr></thead><tbody><tr><td>DS5160 servo, 270° (elbow)</td><td>DS5160 servo, 180°</td><td>Same size and strength. The elbow then turns less. Centre it with a 2000 pulse instead of 1500, and change the elbow line in the code from 270 to 180.</td><td class="n">2,787</td><td><a href="https://roboticsdna.in/product/servo-60kg-ds5160-180degree-metal-gear-digital-servo-motor-arduino-high-torque/" target="_blank" rel="noopener">RoboticsDNA</a></td></tr><tr><td>DS5160 servo, 180° (shoulder)</td><td>DS5160 servo, 180°, from another shop</td><td>Same motor and cheaper, but check the stock. Don’t use anything weaker here, because the shoulder works hardest. An RDS5160 has a second shaft at the back, so it isn’t a straight swap.</td><td class="n">2,237</td><td><a href="https://evelta.com/ds5160-7-4v-60kg-cm-180deg-1-279-rc-digital-servo-motor-waterproof-ip67/" target="_blank" rel="noopener">Evelta</a></td></tr><tr><td>DS3218 servo, 180°</td><td>Pro-Range DS3218 servo, 180°</td><td>Same type, and cheaper. The page gives no size, so compare its drawing with 40 × 20 × 40.5 mm.</td><td class="n">999</td><td><a href="https://robu.in/product/pro-range-ds3218-20kgcm-digital-servo-motor/" target="_blank" rel="noopener">Robu</a></td></tr><tr><td>DS3218 servo, 180°</td><td>Pro-Range DS3225 servo, 180°</td><td>Stronger. Compare its drawing with 40 × 20 × 40.5 mm first.</td><td class="n">1,349</td><td><a href="https://robu.in/product/pro-range-ds3225-25kgcm-metal-gear-digital-servo-motor-180-degree/" target="_blank" rel="noopener">Robu</a></td></tr><tr><td>MG996R servo, 180°</td><td>MG995 servo, 180°</td><td>Same size (40.7 × 19.7 × 42.9 mm) and about the same strength.</td><td class="n">369</td><td><a href="https://robocraze.com/products/mg995-servo-motor" target="_blank" rel="noopener">Robocraze</a></td></tr><tr><td>MG90S servo, 180°</td><td>MG90S from another shop, or an SG90</td><td>Any 180° MG90S works. An SG90 has plastic gears, so treat it as a stand-in. Use the double arm from its own box, because the shafts differ.</td><td class="n"></td><td></td></tr><tr><td>6203 bearing</td><td>Any brand marked 6203</td><td>The number sets the size: 17 × 40 × 12 mm. Letters after it, such as ZZ or 2RS, only describe the cover. A local bearing or bike shop often has it. This shop asks for five or more.</td><td class="n">143</td><td><a href="https://www.moglix.com/nbc-6203zz-deep-groove-ball-bearing-17x40x12-mm/mp/msn2qnv4f0ugcr" target="_blank" rel="noopener">Moglix</a></td></tr><tr><td>6002 and 608 bearings</td><td>Any brand with the same number</td><td>6002 is 15 × 32 × 9 mm. 608 is 8 × 22 × 7 mm, the size used in skateboard wheels.</td><td class="n"></td><td></td></tr><tr><td>Pull springs</td><td>Steel spring, RS 0751691</td><td>25 mm long, 5 mm wide. It starts at 0.66 kg, a little stronger than planned, which is fine.</td><td class="n"></td><td><a href="https://uk.rs-online.com/web/p/extension-springs/0751691" target="_blank" rel="noopener">RS</a></td></tr><tr><td>12 V adapter and converter</td><td>Adjustable 3 to 12 V, 10 A adapter</td><td>One box instead of two, but dearer, and tax is extra. Turn it to 6.0 V and tape over the knob. Avoid open metal supplies, because their screws carry mains voltage.</td><td class="n">1,649</td><td><a href="https://m.indiamart.com/proddetail/3-12v-10a-adjustable-voltage-power-supply-adapter-with-digital-display-2858190911397.html" target="_blank" rel="noopener">IndiaMART</a></td></tr><tr><td>Metal motor disc, 18 teeth</td><td>Any 18-tooth metal disc, 30 mm wide</td><td>It needs eight holes on a 24 mm circle. Some are threaded M2.5 and some M3, so check before you buy screws. A plastic horn is only good for testing.</td><td class="n"></td><td></td></tr><tr><td>Metal motor disc, 25 teeth</td><td>Any 25-tooth metal disc with four M3 holes</td><td>The holes must sit on a 14 mm circle, and the disc can’t be wider than 20 mm. Many big servos come with one.</td><td class="n"></td><td></td></tr><tr><td>INA219 current sensor</td><td>INA226 board</td><td>It does the same job over the same two wires, but it needs a different code library, and its resistor must allow 3 A. Its address pads can differ too.</td><td class="n"></td><td></td></tr><tr><td>ACS712 current sensor, 20 A</td><td>ACS712 current sensor, 30 A</td><td>Same board, but it puts out 0.066 V for every amp instead of 0.1 V, so small changes are harder to see.</td><td class="n">71</td><td><a href="https://quartzcomponents.com/products/acs712-30a-current-sensor-module" target="_blank" rel="noopener">QuartzComponents</a></td></tr><tr><td>30 cm servo leads</td><td>Any 3-wire servo extension of 30 cm or more</td><td>Choose thick wire (22 AWG) for the shoulder and elbow.</td><td class="n"></td><td></td></tr><tr><td>PETG filament</td><td>PLA</td><td>Easier to print, but it softens near warm motors. Fine for test prints and the base.</td><td class="n"></td><td></td></tr></tbody></table><p class="note">Checked on 31 December 2026 from shop pages. None has been tried in the arm.</p></div></div>
 <div id="sheets"><button id="shM" aria-pressed="true">Model</button><button id="shS" aria-pressed="false">Motion Study 1</button><button id="shB" aria-pressed="false">Parts List</button></div>
@@ -224,27 +226,34 @@ const tagBig=decal(27,16,(g,w,h)=>{g.fillStyle='#c4121a';g.fillRect(0,0,w,h);g.f
 const tagSmall=decal(15,8.6,(g,w,h)=>{g.fillStyle='#c4121a';g.fillRect(0,0,w,h);g.fillStyle='#101113';g.fillRect(0,5.3,w,3.3);ink(g,'MG90S',w/2,2.9,3.6);ink(g,'METAL GEAR SERVO',w/2,7,1.25)});
 const tagDS=(a,n='DS3240',kg=40)=>decal(27,9.6,(g,w,h)=>{g.fillStyle='#0f1012';g.fillRect(0,0,w,h);ink(g,n,w/2,3.6,4.8);ink(g,`${kg} KG  ${a}°`,w/2,7.6,2.4,'#ffc629')}), tag270=tagDS(270), tag180=tagDS(180), tag20=tagDS(180,'DS3218',20);
 const stick=(d,x,y,z,back)=>{const g=d.g.clone();if(back)g.rotateY(PI);return{g:at(g,x,y,z),tex:d.tex}};
+// outline of a spur gear: 25 degree involute teeth with rounded roots, a tooth centred on angle p0; every tooth is .12 mm thinner so the pair has play
+const spur=(n,m,p0,holes)=>{const rp=n*m/2,rb=rp*Math.cos(25*RAD),ra=rp+m*.98,rf=rp-1.22*m,inv=a=>Math.tan(a)-a,hw=PI/2/n-.06/rp+inv(25*RAD),q=[];
+  for(let i=0;i<n;i++){const c=p0+i*2*PI/n,fl=[];const r0=Math.max(rf,rb);for(let k=0;k<=5;k++){const r=r0+(ra-r0)*k/5;fl.push([r,hw-inv(Math.acos(Math.min(1,rb/r)))])}
+    fl[0]=[rf,fl[0][1]+(rf<rb?.12:0)/rf,1];[...fl.map(([r,a,f])=>[r,c-a,f]),...fl.reverse().map(([r,a,f])=>[r,c+a,f])].forEach(([r,a,f])=>q.push([r*Math.cos(a),r*Math.sin(a),f?m*.42:0]))}
+  return P(q,0,holes)};
+const flat3=new T.Matrix4().makeBasis(V(-1,0,0),V(0,0,1),V(0,1,0)), lie=gs=>(gs.forEach(g=>geo(g).applyMatrix4(flat3)),gs);   // a motor lying along x with its shaft towards +z
 const servo=(big,ds)=>{const phil=(x,y,z,r)=>col(STEEL,...head(r,r*.8,cross(r*.6)).map(g=>raw(at(g.rotateX(PI),x,y,z))));
-  if(ds){const B=-40.5;return[exY(P(R(-30.2,9.8,-10,10),1.4,[[-27.4,-7.2,2],[-27.4,7.2,2],[7,-7.2,2],[7,7.2,2]]),B,B+2,.4),rbox(-30.2,9.8,B+1.8,-33.6,-10,10,.3,.5),...col(0xa31019,rbox(-30.2,9.8,-33.6,-12.4,-10,10,.3,.5),...[-31,-28.4,-25.8].map(y=>rbox(-30.4,10,y,y+1.3,-10.1,10.1,.3,.3))),rbox(-30.2,9.8,-12.4,-6,-10,10,.4,.6),
-    ...col(0xa31019,exY(P(R(-37.2,16.8,-9.4,9.4),1.6,[-5,5].flatMap(z=>[[-34.9,z,2.1],[14.6,z,2.1]])),-16.2,-13.7,.35)),lathe([[0,-6.2],[6.8,-6.2],[6.8,-4.1],[6.3,-3.6],[4.4,-3.6],[4.4,-4],[0,-4]],0,PI*2,40),...col(GOLD,raw(ring(3.05,4.3,-4.1,-3.5)),raw(exY(gear(25,2.6,2.95,1.25),-4,0,.15,8))),...col(0x55595f,raw(cyl(1.3,-3,-1.2,12))),
-    rbox(9.6,12.6,-39.2,-35,-2.7,2.7,.6),...[10.5,11.6].map(x=>box(x,x+.5,-39.5,-34.7,-2.9,2.9)),...[[-27.4,-7.2],[-27.4,7.2],[7,-7.2],[7,7.2]].flatMap(([x,z])=>phil(x,B+1.6,z,1.6)),stick(ds,-10.2,-19.2,10.06),stick(ds,-10.2,-19.2,-10.06,1)]}
+  if(ds){const B=-43.9;return[exY(P(R(-30,10,-10,10),1.4,[[-27.5,-7.5,2.2],[-27.5,7.5,2.2],[7.5,-7.5,2.2],[7.5,7.5,2.2]]),B,B+1.6,.4),rbox(-30,10,B+1.4,-32.9,-10,10,.3,.5),...col(0xa31019,rbox(-30,10,-32.9,-16.1,-10,10,.3,.5),...[-30.4,-27.8,-25.2].map(y=>rbox(-30.2,10.2,y,y+1.3,-10.1,10.1,.3,.3))),
+     exZ(P([[-30,-16.3],[10,-16.3],[10,-7.6],[4,-3.5],[-26.2,-3.5],[-30,-6.6]],.4),-9.95,9.95,.5),
+    ...col(0xa31019,exY(P(R(-37.2,17.2,-9.4,9.4),1.6,[-5,5].flatMap(z=>[[-34.75,z,2.25],[14.75,z,2.25]])),-16.2,-13.05,.35)),lathe([[0,-3.7],[5.9,-3.7],[5.9,-2.4],[0,-2.4]],0,PI*2,40),...col(GOLD,raw(exY(gear(25,2.6,2.95,1.25),-2.5,1.6,.15,8))),
+    rbox(9.8,12.8,-37.6,-33.1,-3.2,3,.6),...[10.7,11.8].map(x=>box(x,x+.5,-37.8,-32.9,-3.3,3.1)),...[[-27.5,-7.5],[-27.5,7.5],[7.5,-7.5],[7.5,7.5]].flatMap(([x,z])=>phil(x,B+1.4,z,1.6)),stick(ds,-10.2,-21.2,10.06),stick(ds,-10.2,-21.2,-10.06,1)]}
   return big?[exY(P(R(-30.5,10.2,0,0).map(([x],i)=>[x,i<2?-9.85:9.85]),1.6,[[-27.6,-7,2],[-27.6,7,2],[7.3,-7,2],[7.3,7,2]]),-43,-41,.4),rbox(-30.5,10.2,-41.2,-36.6,-9.85,9.85,.3,.5),rbox(-30.2,9.9,-36.6,-12.4,-9.6,9.6,.2,.5),rbox(-30.5,10.2,-12.4,-6,-9.85,9.85,.4,.6),
      exY(P(R(-37.2,16.9,-9.4,9.4),1.6,[-5,5].flatMap(z=>[{s:[-37.6,z,-34.9,z,1.1]},[-34.9,z,2.1],{s:[17.3,z,14.6,z,1.1]},[14.6,z,2.1]]).filter(h=>!h.s)),-16.2,-13.7,.35),
      ...[-1,1].map(s=>exZ(P(s<0?[[-30.2,-14],[-36,-14],[-30.2,-8.5]]:[[9.9,-14],[15.8,-14],[9.9,-8.5]],.3),-.9,.9,.2)),
      lathe([[0,-6.2],[6.8,-6.2],[6.8,-4.1],[6.3,-3.6],[4.4,-3.6],[4.4,-4],[0,-4]],0,PI*2,40),...col(GOLD,raw(ring(3.05,4.3,-4.1,-3.5)),raw(exY(gear(25,2.6,2.95,1.25),-4,0,.15,8))),...col(0x55595f,raw(cyl(1.3,-3,-1.2,12))),
      rbox(10,13,-41.6,-37.4,-2.7,2.7,.6),...[10.9,12].map(x=>box(x,x+.5,-41.9,-37.1,-2.9,2.9)),...[[-27.6,-7],[-27.6,7],[7.3,-7],[7.3,7]].flatMap(([x,z])=>phil(x,-41.4,z,1.6)),stick(tagBig,-10,-24.5,9.66),stick(tagBig,-10,-24.5,-9.66,1)]
-   :[exY(P(R(-17,5.8,-6.1,6.1),.9,[[-15,-4.2,1],[-15,4.2,1],[3.8,-4.2,1],[3.8,4.2,1]]),-28.5,-27.3,.25),rbox(-17,5.8,-27.4,-24.2,-6.1,6.1,.2,.35),rbox(-16.85,5.65,-24.2,-9.6,-5.95,5.95,.2,.3),rbox(-17,5.8,-9.6,-5,-6.1,6.1,.3,.4),
-     exY(P(R(-21.7,10.5,-6,6),.9,[[-19.5,0,1.1],{s:[-21,0,-20,0,.5]},[8.3,0,1.1],{s:[9,0,9.8,0,.5]}].filter(h=>!h.s)),-13.5,-11.2,.25),
-     cyl(5.8,-5.1,-2.6),at(cyl(3,-5.1,-2.8),-6.3,0,0),...col(GOLD,raw(ring(2.4,3.3,-2.8,-2.4)),raw(exY(gear(21,2,2.3,.9),-2.7,0,.12,8))),rbox(5.6,7.6,-26.6,-23.4,-2,2,.4),box(6.3,6.7,-26.9,-23.1,-2.2,2.2),
-     ...[[-15,-4.2],[-15,4.2],[3.8,-4.2],[3.8,4.2]].flatMap(([x,z])=>phil(x,-27.6,z,.85)),stick(tagSmall,-5.6,-17,6),stick(tagSmall,-5.6,-17,-6,1)]};
+   :[exY(P(R(-17,5.8,-6.1,6.1),.9,[[-15,-4.2,1],[-15,4.2,1],[3.8,-4.2,1],[3.8,4.2,1]]),-32,-30.8,.25),rbox(-17,5.8,-30.9,-27.7,-6.1,6.1,.2,.35),rbox(-16.85,5.65,-27.7,-9.6,-5.95,5.95,.2,.3),rbox(-17,5.8,-9.6,-7.4,-6.1,6.1,.3,.4),
+     exY(P(R(-21.8,10.3,-6.1,6.1),.9,[[-19.5,0,1.1],[8.3,0,1.1]]),-13.5,-11.2,.25),
+     cyl(5.8,-7.5,-3.6),at(cyl(3,-7.5,-3.8),-6.3,0,0),...col(GOLD,raw(ring(2.4,3.3,-3.7,-3.2)),raw(exY(gear(21,2,2.3,.9),-3.6,.5,.12,8))),rbox(5.6,7.6,-30.1,-26.9,-2,2,.4),box(6.3,6.7,-30.4,-26.6,-2.2,2.2),
+     ...[[-15,-4.2],[-15,4.2],[3.8,-4.2],[3.8,4.2]].flatMap(([x,z])=>phil(x,-31.1,z,.85)),stick(tagSmall,-5.6,-19,6),stick(tagSmall,-5.6,-19,-6,1)]};
 const tag60=tagDS(180,'DS5160',60), tag6027=tagDS(270,'DS5160',60);
 const servoXL=ds=>{const B=-51.7,x0=-52,x1=13,q=[[-48.5,-11.5],[-48.5,11.5],[9.5,-11.5],[9.5,11.5]],phil=(x,y,z,r)=>col(STEEL,...head(r,r*.8,cross(r*.6)).map(g=>raw(at(g.rotateX(PI),x,y,z))));
   return[exY(P(R(x0,x1,-15,15),2,q.map(([x,z])=>[x,z,2.4])),B,B+2,.4),rbox(x0,x1,B+1.8,-41.5,-15,15,.4,.7),...col(0xa31019,rbox(x0,x1,-41.5,-11,-15,15,.4,.7),...[-38.5,-35.5,-32.5,-29.5].map(y=>rbox(x0-.2,x1+.2,y,y+1.4,-15.1,15.1,.3,.3))),rbox(x0,x1,-11,-3.7,-15,15,.5,.8),
-   ...col(0xa31019,exY(P(R(-60.5,21.5,-15,15),2,[-8.5,8.5].flatMap(z=>[[-57,z,2.75],[18,z,2.75]])),-20.9,-16.7,.4)),lathe([[0,-4],[8.3,-4],[8.3,-2.9],[8.1,-2.7],[0,-2.7]],0,PI*2,40),...col(GOLD,raw(exY(gear(18,3.5,3.95,1.3),-2.8,2.9,.15,8))),
+   ...col(0xa31019,exY(P(R(-60.5,21.5,-15,15),2,[-8.5,8.5].flatMap(z=>[[-57,z,2.75],[18,z,2.75]])),-20.9,-16.7,.4)),lathe([[0,-4],[8.3,-4],[8.3,-2.9],[8.1,-2.7],[0,-2.7]],0,PI*2,40),...col(GOLD,raw(exY(gear(18,3.2,3.65,1.3),-2.8,3.4,.15,8))),
    rbox(x1-.2,x1+3,-49.5,-44.5,-3,3,.6),...q.flatMap(([x,z])=>phil(x,B+1.6,z,1.9)),stick(ds,-19.5,-23.6,15.12),stick(ds,-19.5,-23.6,-15.12,1)]};
-const earXL=()=>[[-57,-8.5],[-57,8.5],[18,-8.5],[18,8.5]].flatMap(([x,z])=>move(screw(2,12,true),x,-16.7,z));
+const earXL=(L=12)=>[[-57,-8.5],[-57,8.5],[18,-8.5],[18,8.5]].flatMap(([x,z])=>move(screw(2,L,true),x,-16.7,z));
 const hornXL=()=>[...col(STEEL,exY(disc(15,[[0,0,1.6],...[0,1,2,3,4,5,6,7].map(i=>[12*Math.cos(i*PI/4),12*Math.sin(i*PI/4),1.3])]),-2,3,.5,20),ring(1.6,6,3,4.5)),...col(0x55595f,raw(cyl(2.75,4.5,6.8,16)))];
-const earScrews=big=>(big?[[-34.9,-5],[-34.9,5],[14.6,-5],[14.6,5]]:[[-19.5,0],[8.3,0]]).flatMap(([x,z])=>move(screw(big?1.5:1,big?10:8,true),x,big?-13.7:-11.2,z));
+const earScrews=(big,y=-13.7)=>(big?(y===-13.7?[[-34.9,-5],[-34.9,5],[14.6,-5],[14.6,5]]:[[-34.75,-5],[-34.75,5],[14.75,-5],[14.75,5]]):[[-19.5,0],[8.3,0]]).flatMap(([x,z])=>move(screw(big?1.5:1,big?10:8,true),x,big?y:-11.2,z));
 const up=(gs,x,y,z)=>gs.map(g=>at(g.rotateX(PI),x,y,z));               // a screw driven from below
 // round holes and rims with bites taken out, so a screwdriver can get past: k = +1 hole that grows, -1 rim that shrinks
 const bite=(R0,k,cs)=>Array.from({length:180},(_,i)=>{const t=i*PI/90,c=Math.cos(t),s=Math.sin(t);let q=R0;cs.forEach(([x,y,r])=>{const b=x*c+y*s,d=b*b-(x*x+y*y-r*r);if(d>0){const h=Math.sqrt(d);if(k>0){if(b-h<R0)q=Math.max(q,b+h)}else if(b+h>R0)q=Math.min(q,Math.max(0,b-h))}});return[q*c,q*s,0]});
@@ -283,19 +292,23 @@ const cap3=(r,z)=>[at(toZ(lathe([[0,2.2],[r-2.4,2.2],[r-2.4,0],[r,0],[r,3.4],[r-
 const sign=(w,h,big,small,rot)=>{const d=decal(w,h,(g)=>{const q=.9;g.fillStyle='#121315';g.beginPath();g.moveTo(q*2,0);g.lineTo(w-q*2,0);g.lineTo(w,q*2);g.lineTo(w,h*.56);g.lineTo(0,h*.56);g.lineTo(0,q*2);g.fill();ink(g,big,w/2,h*.3,h*.4,'#ffc21a',700);g.strokeStyle='#121315';g.lineWidth=.35;g.strokeRect(.2,.2,w-.4,h-.4);small.forEach((t,i)=>ink(g,t,w/2,h*(.68+i*.17),h*.135,'#121315',700))},20);if(rot)d.g.rotateZ(rot);return d};
 
 // ---------- joints: each one carries everything after it ----------
-const S=140, D8=10, root=new T.Group(); scene.add(root);
+const S=145, D8=10, root=new T.Group(); scene.add(root);
 const J=[];
 const joint=(parent,name,axis,pos,gap,min,max,start,pin,dial)=>{const g=new T.Group();parent.add(g);
   const j={g,parent,name,axis,pos:V(...pos),gap:V(...gap),min,max,start,v:start,mid:90,to:null,pin,dial};J.push(j);return j};
 // limits are the same as in arm_control.ino; dial = [ring radius, distance along the axis]
 const j1=joint(root,'Base','y',[0,0,0],[0,95,0],10,170,90,'D25',[72,74]);
-const j2=joint(j1.g,'Shoulder','z',[0,S,0],[0,200,0],40,140,118,'D26',[44,45]);
+const j2=joint(j1.g,'Shoulder','z',[0,S,0],[0,200,0],40,140,118,'D26',[44,60]);
 const j3=joint(j2.g,'Elbow','z',[0,122,0],[0,120,0],10,160,67,'D27',[44,54]); j3.mid=135;   // 270 degree motor, 135 is straight, 7 is folded 128 degrees forward
 const j4=joint(j3.g,'Forearm','y',[0,93,0],[0,85,0],10,170,90,'D18',[42,2]);
 const j5=joint(j4.g,'Wrist tilt','z',[0,52,0],[0,75,0],20,160,55,'D19',[34,42]);
 const j6=joint(j5.g,'Wrist spin','y',[0,73.4,0],[0,65,0],10,170,90,'D21',[34,2]);
 const j7=joint(j6.g,'Gripper','z',[-12,30,0],[0,0,0],60,120,95,'D22',[27,20]);
-const fR=new T.Group(); j6.g.add(fR); fR.position.set(12,30,0);
+// shoulder gears: 12 teeth on the motor drive 20 teeth on the arm, module 3, so the arm gets 1.67 times the motor's force
+const N1=12, N2=20, MOD=3, RATIO=N2/N1, GX=-22.3, GY=S-Math.sqrt((MOD*(N1+N2)/2)**2-GX*GX), gP=new T.Group(); j1.g.add(gP); gP.name='pinion';
+const PG=V(0,95,40), GDIR=Math.atan2(GY-S,GX);
+gP.position.set(GX,GY,0);const fR=new T.Group(); j6.g.add(fR); fR.position.set(12,30,0);
+const turnP=()=>{gP.position.set(GX,GY,0).addScaledVector(PG,e);gP.rotation.z=-ang(j2)*RAD*RATIO*(1-e);gP.updateMatrix()};
 const ang=j=>{const v=asked||!phys()?j.v:j.x;return j===j7?(v-60)*35/60:v-j.mid};
 
 const parts=[], mats=[];
@@ -311,15 +324,17 @@ const mat=(color,kind,layer)=>{const metal=kind==='bearing'||kind==='hard'&&colo
   mats.push(m);return m};
 const register=p=>{parts.push(p);return p};
 let texN=0;
+// these carry the most for their size, so they print solid. FILENO is the number in front of each part's STEP file
+const SOLID=new Set(['Shoulder motor gear','Upper arm, front','Turntable hub','Turntable','Forearm casing','Palm','Base bearing ring']), FILENO={"Base slab":"01","Base drum":"02","Base bearing ring":"29","Turntable hub":"03","Turntable":"04","Shoulder tower":"05","Spring frame":"06","Upper arm, front":"07","Shoulder cap":"08","Upper arm, back":"09","Upper arm core":"10","Upper arm cable clips":"11","Elbow fork":"12","Elbow cap":"13","Forearm casing":"14","Forearm nose":"15","Wrist ring (two halves)":"16","Elbow cable clip":"17","Wrist housing":"18","Wrist cable clip":"19","Wrist fork":"20","Wrist cap":"21","Hand casing":"22","Hand nose":"23","Hand bearing cap":"24","Palm":"25","Left finger (powered)":"26","Right finger (follows)":"27","Electronics tray":"28","Shoulder motor gear":"30"};
 // weight in grams and balance point: printed parts weigh as worked out for 4 walls and 40% infill in PETG
-const GRAMS={"Base slab":248.2,"Base drum":192.7,"Base bearing ring":16.6,"Turntable hub":7.3,"Turntable":154,"Shoulder tower":97.9,"Spring frame":27.7,"Upper arm, front":43.4,"Shoulder cap":3.4,"Upper arm, back":31.9,"Upper arm core":39,"Upper arm cable clips":2.6,"Elbow fork":74.4,"Elbow cap":3.1,"Forearm casing":50.4,"Forearm nose":26.5,"Wrist ring (two halves)":3.4,"Elbow cable clip":0.9,"Wrist housing":41.9,"Wrist cable clip":0.8,"Wrist fork":23.2,"Wrist cap":2.1,"Hand casing":12.4,"Hand nose":13.4,"Hand bearing cap":1.4,"Palm":21.3,"Left finger (powered)":5.6,"Right finger (follows)":5.6,"Electronics tray":95.7};
+const GRAMS={"Base slab":248.5,"Base drum":192.8,"Base bearing ring":20.7,"Turntable hub":7.0,"Turntable":149.4,"Shoulder tower":198.5,"Shoulder motor gear":19.5,"Spring frame":47.9,"Shoulder cap":3.4,"Upper arm, front":80.1,"Upper arm, back":31.9,"Upper arm core":39.0,"Upper arm cable clips":2.6,"Elbow fork":74.5,"Elbow cap":3.1,"Forearm casing":48.9,"Forearm nose":26.7,"Wrist ring (two halves)":3.4,"Elbow cable clip":0.9,"Wrist housing":44.0,"Wrist cable clip":0.8,"Wrist fork":26.5,"Wrist cap":2.1,"Hand casing":13.3,"Hand nose":13.4,"Hand bearing cap":1.4,"Palm":31.4,"Left finger (powered)":5.8,"Right finger (follows)":5.7,"Electronics tray":95.7};
 const heft=(gs,kind,x,name,b)=>{let v=0;const c=V(0,0,0);gs.forEach(g=>{const p=(g.index?g.toNonIndexed():g).attributes.position.array;let V0=0,cx=0,cy=0,cz=0;for(let i=0;i<p.length;i+=9){const d=(p[i]*(p[i+4]*p[i+8]-p[i+5]*p[i+7])-p[i+1]*(p[i+3]*p[i+8]-p[i+5]*p[i+6])+p[i+2]*(p[i+3]*p[i+7]-p[i+4]*p[i+6]))/6;V0+=d;cx+=d*(p[i]+p[i+3]+p[i+6]);cy+=d*(p[i+1]+p[i+4]+p[i+7]);cz+=d*(p[i+2]+p[i+5]+p[i+8])}
   const s=Math.sign(V0)/4;v+=Math.abs(V0);c.x+=cx*s;c.y+=cy*s;c.z+=cz*s});if(!v)return{m:0,com:c};c.divideScalar(v);if(x.grams)return{m:x.grams,com:b.getCenter(c)};
   if(kind==='print')return{m:GRAMS[name]??v/1000,com:c};return{m:v/1000*(kind==='hard'?(/disc$/.test(name)?2.7:/arm$/.test(name)?1.2:6.5):1.5),com:c}};
 // turn every face outwards, so a cut shows the inside as the inside
 const outw=g0=>{const g=g0.index?g0.toNonIndexed():g0.clone(),p=g.attributes.position.array;let v=0;for(let i=0;i<p.length;i+=9)v+=p[i]*(p[i+4]*p[i+8]-p[i+5]*p[i+7])-p[i+1]*(p[i+3]*p[i+8]-p[i+5]*p[i+6])+p[i+2]*(p[i+3]*p[i+7]-p[i+4]*p[i+6]);
   if(v<0)for(let i=0;i<p.length;i+=9)for(let k=0;k<3;k++){const q=p[i+3+k];p[i+3+k]=p[i+6+k];p[i+6+k]=q}return g};
-const WARP={'Elbow pin screw':0,'Shoulder tower':-20.5,'Shoulder tower bolts':-20,'Shoulder bearing':-20,'Upper arm, back':-20,'Shoulder end cap':0,'Upper arm core':-20,'Upper arm bolts, back':0,'Upper arm cable clips':-20,'Elbow bearing':-20,'Elbow fork':-33,'Elbow cable clip':-20};
+const WARP={'Elbow pin screw':0,'Shoulder bearing':-20,'Upper arm, back':-20,'Shoulder end cap':0,'Upper arm core':-20,'Upper arm bolts, back':0,'Upper arm cable clips':-20,'Elbow bearing':-20,'Elbow fork':-33,'Elbow cable clip':-20};
 const add=(group,section,kind,name,what,geos,off,extra={})=>{
   if(name in WARP)geos.forEach(x=>{const a=geo(x).attributes.position;for(let i=0;i<a.count;i++)if(a.getZ(i)<WARP[name])a.setZ(i,a.getZ(i)-D8);a.needsUpdate=true});
   const o=new T.Group(), ms={}, edge=new T.LineBasicMaterial({color:0,transparent:true,opacity:.3}), by=new Map(), lines=[];
@@ -332,7 +347,7 @@ const add=(group,section,kind,name,what,geos,off,extra={})=>{
   const b=new T.Box3().setFromObject(o), s=b.getSize(V(0,0,0)), f=n=>(Math.round(n*10)/10).toString();
   const p=register({o,ms,edge,section,kind,name,what,solids:geos.filter(x=>!x.tex).map(geo),off:V(...off),pull:V(0,0,0),mid:b.getCenter(V(0,0,0)),...heft(geos.filter(x=>!x.tex).map(geo),kind,extra,name,b),size:`${f(s.x)} × ${f(s.z)} × ${f(s.y)} mm`,...extra});
   o.traverse(m=>m.userData.p=p); return p};
-const M={minor:1}, Z={layer:'z'}, BIG={size:'Body 40.7 × 19.7 × 42.9 mm, 54 mm across the ears',grams:55,facts:{Weight:'55 g',Strength:'9.4 kg·cm at 4.8 V',Buy:'MG996R, 180° version'}}, DS=(a,n='DS3240',t=36)=>({size:'Body 40 × 20 × 40.5 mm, 54 mm across the ears',grams:60,facts:{Weight:'60 g',Strength:`${t} kg·cm at about 5 V`,Buy:`${n}, ${a}° version`}}), DARK={red:1}, SMALL={size:'Body 22.8 × 12.2 × 28.5 mm',grams:13.4,facts:{Weight:'13.4 g',Strength:'1.8 kg·cm at 4.8 V',Buy:'MG90S, 180° version',Colour:'Usually sold in see-through blue'}};
+const M={minor:1}, Z={layer:'z'}, BIG={size:'40.7 × 19.7 × 42.9 mm with the shaft, 54 mm across the ears',grams:55,facts:{Weight:'55 g',Strength:'9.4 kg·cm at 4.8 V',Buy:'MG996R, 180° version'}}, DS=(a,n='DS3240',t=36)=>({size:'Body 40 × 20 × 40.4 mm, 54.5 mm across the ears, 45.5 mm with the shaft',grams:60,facts:{Weight:'60 g',Strength:`${t} kg·cm at about 5 V`,Buy:`${n}, ${a}° version`}}), DARK={red:1}, SMALL={size:'Body 22.8 × 12.2 × 28.4 mm, 32.5 mm with the shaft',grams:13.4,facts:{Weight:'13.4 g',Strength:'1.8 kg·cm at 4.8 V',Buy:'MG90S, 180° version',Colour:'Usually sold in see-through blue'}};
 const back=(gs,x,y,z)=>gs.map(g=>at(toZ(g).rotateY(PI),x,y,z)), front=(gs,x,y,z)=>gs.map(g=>at(toZ(g),x,y,z));
 // a bridge that keeps the cables against a part, drawn from its wall at z0 back to z1
 const clip=(w,z0,z1,y0,y1)=>[exY(P([[-w-2,z0],[-w-2,z1],[w+2,z1],[w+2,z0],[w,z0],[w,z1+2],[-w,z1+2],[-w,z0]].map((p,i)=>[...p,i>0&&i<3?3:i>4&&i<7?1.6:.2]),.2),y0,y1,.4,8),...[-1,1].map(s=>rbox(Math.min(s*(w-.2),s*(w+4.6)),Math.max(s*(w-.2),s*(w+4.6)),y0,y1,z0-2,z0,.6,.3))];
@@ -342,13 +357,13 @@ const S0='Base', Y0=80.5;
 const SLAB=[[-92,-52],[-70,-80],[58,-80],[88,-52],[88,40],[58,80],[-60,80],[-92,56]];
 add(root,S0,'print','Base slab','The heavy foot. Clamp its two feet to the edge of a table, because a long reach can tip the arm over. Its posts hold the base motor.',
   [exY(P(SLAB,1.5),0,4,.6),...[-62,16].flatMap(x=>[exY(P([[x,62],[x+44,62],[x+44,112,5],[x,112,5]],.5),0,15,.8),rbox(x+4,x+40,14,17.5,107.5,111,1)]),exY(P(SLAB,1.5,[[0,0,55.4],{w:[[-84,-46],[-62,-74],[-50,-74],[-50,-60],[-60,-46]],r:2},{w:[[56,-74],[80,-52],[80,-42],[58,-46],[46,-62],[46,-74]],r:2}]),4,14,1.6,48),
-   ...[-1,1].flatMap(s=>[exZ(P([[-46,3.6],[-31.2,3.6],[-31.2,30.8],[-38,30.8],[-38,18,2]],.5),...(s<0?[-9.8,-2.5]:[2.5,9.8])),exZ(P([[25.6,3.6],[17.6,18,2],[17.6,30.8],[10.9,30.8],[10.9,3.6]],.5),...(s<0?[-9.8,-3.5]:[3.5,9.8]))])],[0,0,0],DARK);
+   ...[-1,1].flatMap(s=>[exZ(P([[-46,3.6],[-31.2,3.6],[-31.2,32.1],[-38,32.1],[-38,18,2]],.5),...(s<0?[-9.8,-2.5]:[2.5,9.8])),exZ(P([[25.6,3.6],[17.6,18,2],[17.6,32.1],[10.9,32.1],[10.9,3.6]],.5),...(s<0?[-9.8,-3.5]:[3.5,9.8]))])],[0,0,0],DARK);
 // two G-clamps hold the feet to the edge of a table; the drawing assumes a 25 mm thick top
 add(root,S0,'hard','Table clamps','Two 50 mm G-clamps that hold the base to the edge of a table. Without them the arm can tip over when it reaches out with a weight.',[-40,38].flatMap(x=>[
   ...col(0x7d858d,at(exX([[84,15],[84,21,2],[100,26,3],[124,26,7],[124,-46,7],[100,-46,3],[86,-42,2],[86,-34],[106,-34,4],[114,-30,3],[114,18.6,2],[104,18.6,1],[101,15,1]],-5,5,.6,[],.8),x,0,0)),
   raw(at(cyl(3.9,-68,-27,20),x,0,94)),raw(at(cyl(5.6,-46.5,-33.5,20),x,0,94)),at(cyl(8,-28,-25,28),x,0,94),raw(at(cyl(1.6,-20,20,14).rotateZ(PI/2),x,-64,94))]),[0,30,70],{...M,size:'50 mm opening',grams:.01,facts:{Buy:'50 mm (2 inch) G-clamp, or C-clamp','Fits a table':'up to about 30 mm thick'}});
-const m1=add(root,S0,'big','Base motor','An MG996R. It turns the whole arm left and right. Gravity doesn\'t load it, because it turns flat.',move(servo(true),0,47,0),[0,48,0],BIG);
-add(root,S0,'hard','Base motor screws','Four screws through the motor\'s ears into the posts.',move(earScrews(true),0,47,0),[0,78,0],M);
+const m1=add(root,S0,'big','Base motor','An MG996R. It turns the whole arm left and right. Gravity doesn\'t load it, because it turns flat.',move(servo(true),0,48.3,0),[0,48,0],BIG);
+add(root,S0,'hard','Base motor screws','Four screws through the motor\'s ears into the posts.',move(earScrews(true),0,48.3,0),[0,78,0],M);
 const gap=.16; // slot at the back lets the base cable out
 add(root,S0,'print','Base drum','The outer shell. Its 12 mm thick roof holds the big bearing, five tabs bolt it to the slab, and a slot at the back lets the cable out. The scale shows the angle you send to the base motor.',
   [lathe([[51,4],[54.4,4],[55,4.6],[55,17],[54,18],[54,20],[55,21],[55,52],[54,53],[54,55],[55,56],[55,64.2],[51,64.2],[51,4]],PI+gap,PI*2-2*gap,84),...[-1,1].map(s=>rbox(-1.6,1.6,4,64.2,50.4,55.1,.5).rotateY(PI+s*gap)),
@@ -358,43 +373,51 @@ add(root,S0,'print','Base drum','The outer shell. Its 12 mm thick roof holds the
    ...[10,50,90,130,170].map(v=>{const d=decal(11,6,(g,w,h)=>ink(g,v+'°',w/2+.6,h/2,5,'#e4e6e8'));d.g.rotateY(PI/2).translate(55.3,48,0).rotateY((v-90)*RAD);return d})],[0,108,0],DARK);
 add(root,S0,'bearing','Base bearing','Carries the weight of the arm, so the base motor only has to turn it. The balls roll between the two rings.',bearing(8.5,20,55,67,8),[0,152,0],{grams:65,size:'17 mm hole, 40 mm across, 12 mm thick',facts:{Buy:'6203 bearing'}});
 add(root,S0,'hard','Base drum bolts','Five bolts through the tabs of the drum into the slab.',[0,180,-90,63.4,116.6].flatMap(a=>move(screw(1.5,16),61.5*Math.cos(a*RAD),21,-61.5*Math.sin(a*RAD))),[0,140,0],M);
-add(root,S0,'print','Base bearing ring','Screws up into the drum from below and locks the big bearing in, so a long reach can\'t lift the arm out.',[exY(disc(29,[[0,0,17.6],...four(24.5,(x,z)=>[[x,z,1.7]])]),47,55,.4,40)],[0,88,0],DARK);
-add(root,S0,'hard','Base bearing ring screws','Four screws from below that hold the bearing ring.',four(24.5,(x,z)=>up(screw(1.5,16),x,47,z)),[0,80,0],M);
+add(root,S0,'print','Base bearing ring','Screws up into the drum from below and locks the big bearing in, so a long reach can\'t lift the arm out.',[exY(disc(29,[[0,0,17.6],...four(24.5,(x,z)=>[[x,z,1.7]])]),45,55,.4,40)],[0,88,0],DARK);
+add(root,S0,'hard','Base bearing ring screws','Four screws from below that hold the bearing ring.',four(24.5,(x,z)=>up(screw(1.5,20),x,45,z)),[0,80,0],M);
 
 const S1='Turning base and shoulder';
 add(j1.g,S1,'hard','Base motor disc','The metal disc that presses onto the motor\'s toothed shaft. Parts screw to it.',move(horn(true),0,47,0),[0,62,0],M);
 add(j1.g,S1,'print','Turntable hub','Links the base motor to the turntable through the middle of the bearing.',[lathe([[5.6,50],[14.4,50],[15,50.6],[15,53.2],[14.2,54],[11.5,54],[11.5,55],[8.9,55],[8.4,55.5],[8.4,67],[2.7,67],[2.7,55],[5.6,55],[5.6,50]]),exY(disc(5.9,[hex(4.75)]),50,55.1,0),exY(P(hex(8.2).w,0,[[0,0,2.7]]),66.9,69,.2)],[0,72,0],DARK);
 add(j1.g,S1,'hard','Base disc screws','Four screws from below that fix the motor disc to the hub. Fit them before the hub goes into the bearing.',four(7,(x,z)=>up(screw(1.5,6),x,47.5,z)),[0,56,0],M);
-// washer recess with room for the two ears of the shoulder motor
-const EARS=[[15.1,.8],[15.1,8.2],...Array.from({length:21},(_,i)=>{const a=.65+i*(PI-1.3)/20;return[13.7*Math.cos(a),13.7*Math.sin(a)]}),[-15.1,8.2],[-15.1,.8],...Array.from({length:31},(_,i)=>{const a=PI-.055+i*(PI+.11)/30;return[13.7*Math.cos(a),13.7*Math.sin(a)]})];
 add(j1.g,S1,'print','Turntable','The turning floor of the arm. It rests on the inner ring of the bearing. The low ring underneath touches the drum only if something knocks the arm, and its pointer reads against the scale on the drum.',
-  [exY(disc(11.5,[hex(8.45)]),67,69.3,0),exY(disc(16.4,[[0,0,2.7]]),69.2,70.6,0),lathe([[11,67.6],[11.8,67.6],[16.4,68],[16.4,69],[19,70.6],[11,70.6],[11,67.6]],0,PI*2,64),lathe([[11,69.6],[43.2,69.6],[43.2,69.4],[49,69.4],[49,70.7],[11,70.7],[11,69.6]],0,PI*2,84),...[[[0,0,2.7],70.5,75],[[0,0,12.8],74.9,76.4],[[0,0,13.7],76.3,79.35],[{w:EARS,r:.05},79.3,Y0]].map(([q,a,b])=>exY(P(cut8(-60,54,-50,52,17),1,[q]),a,b,0)),...loft([-60,-46.6,-26,26,4],[-58,-46.6,-24,24,4],Y0-.2,Y0+13,2.4),exY(P(cut8(-58,-46.6,-24,24,4),.6,[-15,-9,-3,3,9,15].map(z=>({s:[-55,z,-50,z,1.1]}))),Y0+12.4,Y0+14,.5),...col(0xffc21a,raw(exY(P([[45.5,-3],[51.5,0],[45.5,3]],.3),Y0-.2,Y0+.5,.15)))],[0,92,0],DARK);
+  [exY(disc(11.5,[hex(8.45)]),67,69.3,0),exY(disc(16.4,[[0,0,2.7]]),69.2,70.6,0),lathe([[11,67.6],[11.8,67.6],[16.4,68],[16.4,69],[19,70.6],[11,70.6],[11,67.6]],0,PI*2,64),lathe([[11,69.6],[43.2,69.6],[43.2,69.4],[49,69.4],[49,70.7],[11,70.7],[11,69.6]],0,PI*2,84),...[[[0,0,2.7],70.5,75],[[0,0,12.8],74.9,76.4],[[0,0,13.7],76.3,79.35],[[0,0,13.7],79.3,Y0]].map(([q,a,b])=>exY(P(cut8(-60,54,-50,54,17),1,[q]),a,b,0)),...col(0xffc21a,raw(exY(P([[49.7,-2.4],[53.4,0],[49.7,2.4]],.3),Y0-.2,Y0+.5,.15)))],[0,92,0],DARK);
 add(j1.g,S1,'hard','Centre bolt','An M5 bolt that runs down through the big bearing into a nut in the hub. With its wide washer it holds the whole arm down.',[raw(cyl(4.75,76.2,78.95,28)),raw(cyl(2.5,51.2,76.3,24)),raw(exY(disc(12.5,[[0,0,2.65]]),75.02,76.18,.2)),raw(exY(P(Array.from({length:6},(_,i)=>[4.6*Math.cos(i*PI/3),4.6*Math.sin(i*PI/3)]),.2,[[0,0,2.55]]),50.9,54.9,.3))],[0,112,0],{...M,size:'M5 × 25 mm'});
-const towerR=[[36,Y0],[36,90]], towerL=[[-46,88],[-46,Y0],[-5.6,Y0],[-5.6,Y0+3.4],[5.6,Y0+3.4],[5.6,Y0]], tow=h=>dome(0,S,29.5,-6,186,towerR,towerL,h), WIN={w:[[-15.4,S-52.4],[15.4,S-52.4],[15.4,S+13.4],[5,S+13.4],[5,S+17.6],[-5,S+17.6],[-5,S+13.4],[-15.4,S+13.4]],r:.4};
-add(j1.g,S1,'print','Shoulder tower','A solid block around the shoulder motor. The axle at the back carries the second bearing, so the arm is held on both sides.',
-  [exZ(tow([[-25,95,5.5]]),-26,-21,1.1,20),exZ(tow([WIN]),-16,1.1,1.1,20),
-   exZ(dome(0,S,29.5,-6,58.5,[[-46,Y0],[36,Y0],[36,90]],[[15.4,S+25.1],[15.4,S-52.4],[-15.4,S-52.4],[-15.4,Y0+9],[-46,Y0+9]]),-21.4,-15.5,0,16),
-   ...[[-46,-16.5,-34],[16.5,36,26]].map(([a,b,x])=>exY(P(cut8(a,b,-1,18,4),.8,[[x,12,1.7]]),Y0,Y0+5,.8)),exY(P(cut8(-46,36,-38,-25,4),.8,[[-34,-32,1.7],[26,-32,1.7]]),Y0,Y0+5,.8),
-   ...[-36,28].map(x=>exX([[.7,Y0+4.8],[14,Y0+4.8],[.7,Y0+17]],x<0?x+10:x-10.5,x<0?x+13:x-7.5,.4)),at(zcyl(11.5,-27,-25.8),0,S,0),at(zring(1.25,8.4,-39,-26.8),0,S,0)],[0,122,0]);
-add(j1.g,S1,'hard','Shoulder tower bolts','Four bolts that fix the tower to the turntable.',[[-34,12],[26,12],[-34,-32],[26,-32]].flatMap(([x,z])=>move(screw(1.5,10),x,Y0+5,z)),[0,175,0],M);
-const m2=add(j1.g,S1,'big','Shoulder motor','A DS5160. It lifts the whole arm, so it carries the biggest load. The balance springs help it.',move(turn(servoXL(tag60)),0,S,22),[0,122,85],{size:'Body 65 × 30 × 49 mm',grams:158,facts:{Weight:'158 g',Strength:'58 kg·cm at 6 V',Buy:'DS5160, 180° version, 18-tooth shaft'}});
-add(j1.g,S1,'hard','Shoulder motor screws','Four screws that hold the shoulder motor in its tower.',move(turn(earXL()),0,S,22),[0,122,118],M);
-add(j1.g,S1,'bearing','Shoulder bearing','Supports the arm on the side away from the shoulder motor, so the motor shaft doesn\'t bend.',bearing(8.5,20,-39,-27,8).map(x=>(at(toZ(geo(x)),0,S,0),x)),[0,122,-55],{grams:65,size:'17 mm hole, 40 mm across, 12 mm thick',facts:{Buy:'6203 bearing'}});
+const tow=h=>dome(0,S,29.5,TG(43.5,122-S,29.5,1)/RAD,360+TG(-46.4,122-S,29.5,-1)/RAD,[[-46.4,Y0],[43.5,Y0],[43.5,122]],[[-46.4,122]],h);
+const WIN={w:[[GX-13.4,GY-15.4],[GX+52.4,GY-15.4],[GX+52.4,GY+15.4],[GX-13.4,GY+15.4],[GX-13.4,GY+4.2],[GX-17.2,GY+4.2],[GX-17.2,GY-4.2],[GX-13.4,GY-4.2]].map((p,i)=>[...p,i<4?1.5:1]),r:1};
+add(j1.g,S1,'print','Shoulder tower','One thick block that wraps right around the shoulder motor. An axle on each side of it carries the arm on two big bearings, so the motor only turns the arm and never carries it.',
+  [exZ(tow([WIN]),-36,-7.4,1.1,20),exZ(dome(0,S,27,TG(49,118-S,27,1)/RAD,360+TG(-54,118-S,27,-1)/RAD,[[-54,Y0],[49,Y0],[49,118]],[[-54,118]],[{w:R(-46,40.5,Y0+6,118.3),r:2}]),-8,14,.8,20),at(toZ(lathe([[0,-8.4],[27,-8.4],[27,-5],[21.4,16.6],[21,17],[0,17]],0,PI*2,64)),0,S,0),at(zcyl(11.5,16.5,18),0,S,0),at(zring(1.25,8.4,16.8,36),0,S,0),at(zcyl(11.5,-37,-35.6),0,S,0),at(zring(1.25,8.4,-49,-36.6),0,S,0),
+   exY(P(cut8(-46,41,-9,15,4),.8,[[-40.5,8,1.7],[36,8,1.7]]),Y0,Y0+6,.8),exY(P(cut8(-46,41,-48,-34,4),.8,[[-34,-42,1.7],[26,-42,1.7]]),Y0,Y0+6,.8),
+   exY(P(cut8(41,54,-36,-7.4,3),.8,[[49.4,-14,1.7],[49.4,-29,1.7]]),Y0,Y0+8,.8),exY(P([[-43,-36],[-52,-36],[-57,-31],[-57,-12],[-43,-12]],.8,[[-51.3,-28.4,1.7],[-51.3,-18,1.7]]),Y0,Y0+8,.8),...[[-35.8,-33],[-24.7,-21.7],[-14.4,-12.2]].map(([a,b])=>exZ(P([[-45,Y0+7],[-52,Y0+7],[-52,Y0+9.5],[-45,Y0+30]]),a,b,.3)),
+   ...[[-35.8,-33],[-23,-20],[-10.4,-7.6]].map(([a,b])=>exZ(P([[42,Y0+7],[53.4,Y0+7],[53.4,Y0+9.5],[42,Y0+30]]),a,b,.3)),
+   ...[-46,38.6].map((x,i)=>exY(P(R(x,x+(i?2.4:1.7),-8,2)),Y0+5,Y0+9,0))],[0,122,0]);
+add(j1.g,S1,'hard','Shoulder tower bolts','Eight bolts that fix the tower to the turntable. The two on the right hold back most of the pull when the arm reaches out.',[[-40.5,8,6],[36,8,6],[-34,-42,6],[26,-42,6],[49.4,-14,8],[49.4,-29,8],[-51.3,-28.4,8],[-51.3,-18,8]].flatMap(([x,z,h])=>move(screw(1.5,h>6?16:12),x,Y0+h,z)),[0,175,0],M);
+const m2=add(j1.g,S1,'big','Shoulder motor','A DS5160. It lifts the whole arm through a pair of gears that make its push 1.67 times stronger. The balance springs help it.',move(lie(servoXL(tag60)),GX,GY,13.5),[0,122,85],{size:'Body 65 × 30 × 48 mm, 82 mm across the ears',grams:158,facts:{Weight:'158 g',Strength:'58 kg·cm at 6 V',Buy:'DS5160, 180° version, 18-tooth shaft'}});
+add(j1.g,S1,'hard','Shoulder motor screws','Four screws that hold the shoulder motor in its tower.',move(lie(earXL(20)),GX,GY,13.5),[0,122,118],M);
+add(gP,S1,'hard','Shoulder motor disc','Presses onto the toothed shaft of the shoulder motor. The small gear screws to it.',move(turn(hornXL()),0,0,13.5),[0,0,30],M);
+add(gP,S1,'print','Shoulder motor gear','The small gear, with 12 teeth. It turns the big gear on the upper arm, which has 20, so the arm moves slower but gets 1.67 times the force. The stub on its front runs in a bearing, so the gears can\'t bend the motor shaft.',[exZ(spur(N1,MOD,GDIR+PI+PI/N1,[[0,0,6.3],...four(12,(x,y)=>[[x,y,1.7]])]),16.5,21.5,0),exZ(spur(N1,MOD,GDIR+PI+PI/N1,[[0,0,3.2],...four(12,(x,y)=>[[x,y,1.7]])]),21.4,31,0),toZ(lathe([[3.2,30.9],[8.9,30.9],[8.9,37.4],[7.45,37.4],[7.45,46],[6.95,46.5],[3.2,46.5],[3.2,30.9]],0,PI*2,48))],[0,0,60],{...DARK,...Z});
+add(gP,S1,'hard','Shoulder gear screws','Four screws from the small gear into the shoulder motor disc.',four(12,(x,y)=>front(screw(1.5,20),x,y,31)),[0,0,95],M);
+add(j1.g,S1,'bearing','Motor gear bearing','Holds the front end of the small gear in the spring frame. It takes the push of the gear teeth off the motor shaft.',bearing(7.5,16,37.5,46.5,9).map(x=>(at(toZ(geo(x)),GX,GY,0),x)),[0,122,150],{grams:30,size:'15 mm hole, 32 mm across, 9 mm thick',facts:{Buy:'6002 bearing'}});
+add(j1.g,S1,'bearing','Shoulder bearing, front','Carries the arm on the same side as the gears.',bearing(8.5,20,18,30,8).map(x=>(at(toZ(geo(x)),0,S,0),x)),[0,122,60],{grams:65,size:'17 mm hole, 40 mm across, 12 mm thick',facts:{Buy:'6203 bearing'}});
+add(j1.g,S1,'bearing','Shoulder bearing','Carries the arm on the back axle.',bearing(8.5,20,-39,-27,8).map(x=>(at(toZ(geo(x)),0,S,0),x)),[0,122,-55],{grams:65,size:'17 mm hole, 40 mm across, 12 mm thick',facts:{Buy:'6203 bearing'}});
 
 const HOOK=36, PEG=62, SX=12;                                          // spring hooks: height above the shoulder axis on the frame, and along the upper arm
-add(j1.g,S1,'print','Spring frame','A stiff arch bolted to the turntable. The balance springs hang from its top.',
-  [exZ(P([[-36,Y0],[36,Y0],[31,S+18],[17,S+HOOK+8],[-17,S+HOOK+8],[-31,S+18]],3,[{w:[[-22,Y0+10],[22,Y0+10],[19,S+12],[8,S+HOOK-9],[-8,S+HOOK-9],[-19,S+12]],r:3}]),42.5,48.5,.8),
-   exY(P(R(-36,36,27,48.5),2,[-29.5,-12,12,29.5].map(x=>[x,33.5,1.7])),Y0,Y0+4.5,.6),...[-36,-24.7,-7.3,3.8,21.2,32.5].map(x=>exX([[42.8,Y0+4],[27.6,Y0+4],[27.6,Y0+6],[42.8,Y0+(Math.abs(x+1.7)<10?9.6:26)]],x,x+3.5,.3)),
-   ...[-SX,SX].map(x=>at(zcyl(2.6,35,43),x,S+HOOK,0)),...[-SX,SX].map(x=>at(zcyl(3.8,34,35.4),x,S+HOOK,0)),...[-SX,SX].map(x=>at(toZ(lathe([[0,40.2],[2.7,40.2],[4.9,42.6],[4.9,43],[0,43]])),x,S+HOOK,0))],[0,122,190],{...DARK});
-add(j1.g,S1,'hard','Spring frame bolts','Four bolts that fix the spring frame to the turntable.',[-29.5,-12,12,29.5].flatMap(x=>move(screw(1.5,10),x,Y0+4.5,33.5)),[0,190,190],M);
+const LZ=[36.2,41.6], FB4=[-36.7,-8.2,12,29.5];                                                     // the springs sit in two layers
+add(j1.g,S1,'print','Spring frame','A stiff double arch bolted to the turntable. The balance springs hang from its top, its cross-bar holds the front end of the shoulder axle, and its round pocket holds the bearing of the small gear.',
+  [exZ(P([[-42.5,Y0],[36,Y0],[32,S+17],[17.5,S+45],[-17.5,S+45],[-32,S+17],[-42.5,GY+13]],3,[{w:[[3,Y0+10],[22,Y0+10],[21,S-15],[0,S-15]],r:4},{w:[[-19,S+15],[19,S+15],[8.5,S+27],[-8.5,S+27]],r:3},[0,S,3.2],[GX,GY,13.4]]),46.5,53.5,1),
+   at(zring(16.1,20.2,37.7,46.8),GX,GY,0),
+   at(zring(8.6,11.6,30.1,36.6),0,S,0),at(zring(1.7,11.6,36.4,44),0,S,0),at(zring(3.2,11.6,43.8,47),0,S,0),
+   exY(P(R(-41,36,31.7,52),2,FB4.map(x=>[x,34.8,1.7])),Y0,Y0+5,.6),...[-4.4,4.8,21.2,32.5].map(x=>exX([[46.8,Y0+4.5],[33.8,Y0+4.5],[33.8,Y0+7],[46.8,Y0+(x<10?9.6:32)]],x,x+3.5,.3))],[0,122,190],{...DARK});
+add(j1.g,S1,'hard','Spring hooks','Two bolts through the top of the spring frame. The balance springs hang from them.',[-SX,SX].flatMap(x=>[...front(screw(1.5,20),x,S+HOOK,53.5),raw(at(zcyl(2.9,44.1,46.4),x,S+HOOK,0))]),[0,122,215],M);
+add(j1.g,S1,'hard','Axle screw','A long steel screw through the spring frame into the shoulder axle. It ties the two together, so they share the load.',front(screw(1.5,25),0,S,44),[0,122,240],M);
+add(j1.g,S1,'print','Shoulder cap','Held by two small dots of glue. It covers the axle screw and gives the joint its round cover.',move(cap3(18,53.5),0,S,0),[0,122,265],{...DARK,...M});
+add(j1.g,S1,'hard','Spring frame bolts','Four bolts that fix the spring frame to the turntable.',FB4.flatMap(x=>move(screw(1.5,12),x,Y0+5,34.8)),[0,190,190],M);
 const S2='Upper arm';
-add(j2.g,S2,'hard','Shoulder motor disc','Joins the shoulder motor to the front of the upper arm.',move(turn(hornXL()),0,0,22),[0,0,118],M);
-add(j2.g,S2,'print','Upper arm, front','Screws to the shoulder motor disc, so it swings when the shoulder motor turns. Four studs at the top hold the elbow motor.',
-  [exZ(link(24,22,122,[[0,0,6.3],[0,122,15.8],...four(12,(x,y)=>[[x,y,1.7]]),[0,40,1.7],[0,54,1.7]]),25,30,1.2,24),exZ(P(cut8(-17.5,17.5,25,76,5),.8,[[0,40,3.6],[0,54,3.6]]),29.6,32,.8),
+add(j2.g,S2,'print','Upper arm, front','The front half of the upper arm, with the big gear at its bottom. The gear has 20 teeth and turns on the front bearing. Four studs at the top hold the elbow motor.',
+  [exZ(spur(N2,MOD,GDIR,[[0,0,20.1]]),18,30.2,0),exZ(spur(N2,MOD,GDIR,[[0,0,17.5]]),30,33,0),
+   exZ(link(25.4,22,122,[[0,0,20.1],[0,122,15.8],[0,40,1.7],[0,54,1.7]]),25,30,0,24),exZ(P(cut8(-17.5,17.5,25,76,5),.8,[[0,40,3.6],[0,54,3.6]]),29.6,32,.8),
    ...[[61.5,69.6,15.8],[135.4,143.5,17.5]].map(([a,b,w])=>exZ(P(R(-w,w,a,b),2,[-8.5,8.5].map(x=>[x,a<90?65:140,1.65])),11.9,25.6,0)),exZ(P(R(-17.5,17.5,137.9,143.5),2),25,30,1.2),...[-1,1].map(k=>exZ(P([[15.6,61.5],[20.5,61.5],[20.5,126],[17.5,140],[15.6,140]].map(([x,y])=>[x*k,y]),0),11.9,25.6,0))],[0,44,150],Z);
-add(j2.g,S2,'hard','Shoulder screws','Four screws from the upper arm into the shoulder motor disc.',four(12,(x,y)=>front(screw(1.5,8),x,y,30)),[0,44,185],M);
-add(j2.g,S2,'hard','Spring pegs','Two bolts on the upper arm that the balance springs hook onto.',[-SX,SX].flatMap(x=>[raw(at(zcyl(1.5,24,40.5),x,PEG,0)),raw(at(zcyl(2.9,39.5,41),x,PEG,0)),raw(at(zcyl(2.9,31.8,33.4),x,PEG,0))]),[0,44,200],M);
-add(j2.g,S2,'print','Shoulder cap','Held by two small dots of glue. It covers the screws and gives the joint its round cover.',cap3(18,30),[0,44,215],{...DARK,...M});
+add(j2.g,S2,'hard','Spring pegs','Two bolts on the upper arm that the balance springs hook onto.',[-SX,SX].flatMap(x=>[raw(at(zcyl(1.5,18.6,43.6),x,PEG,0)),raw(at(zcyl(2.9,43.4,45.1),x,PEG,0)),raw(at(zcyl(2.9,31,33.4),x,PEG,0))]),[0,44,200],M);
 add(j2.g,S2,'print','Upper arm, back','Turns on the shoulder bearing. The pin at its top carries the elbow bearing.',
   [exZ(link(24,22,122,[[0,0,20.1],[0,40,1.7],[0,54,1.7]]),-33,-28,1.2,24),zring(20.1,24,-39,-26.5),zring(17.5,24,-40.5,-38.8),at(zcyl(5.8,-34,-32.8),0,122,0),at(zcyl(3.9,-41,-33.8),0,122,0)],[0,44,-125],Z);
 add(j2.g,S2,'hard','Shoulder end cap','Stops the arm sliding off the back axle.',[at(zcyl(11,-40.3,-39.1),0,0,0),...back(screw(1.5,12),0,0,-40.3)],[0,0,-150],M);
@@ -402,7 +425,7 @@ add(j2.g,S2,'print','Upper arm core','A closed box between the two plates. A box
   [exY(P(cut8(-21.5,21.5,-28,25,5),.5,[{w:cut8(-18.3,18.3,-24.8,21.8,3),r:.4}]),32.5,61,.6),rbox(-18.6,18.6,35,59,-28,-12,.6),rbox(-18.6,18.6,35,59,9,25,.6),...col(0x1b1d20,...[-21.7,20.7].flatMap(x=>[-14,-8,-2,4,10].map(z=>raw(box(x,x+1,38,55,z-1.4,z+1.4)))))],[0,44,0]);
 add(j2.g,S2,'hard','Upper arm bolts, front','Two bolts that clamp the front plate to the core.',[40,54].flatMap(y=>front(screw(1.5,12),0,y,30)),[0,44,240],M);
 add(j2.g,S2,'hard','Upper arm bolts, back','Two bolts that clamp the back plate to the core.',[40,54].flatMap(y=>back(screw(1.5,12),0,y,-33)),[0,44,-200],M);
-const m3=add(j2.g,S2,'big','Elbow motor (270°)','A DS5160 that turns 270° instead of 180°. It carries the forearm, the hand and whatever you pick up.',move(turn(servoXL(tag6027)),0,122,28.5),[0,44,72],{size:'Body 65 × 30 × 49 mm',grams:158,facts:{Weight:'158 g',Strength:'58 kg·cm at 6 V',Buy:'DS5160, 270° version, 18-tooth shaft'}});
+const m3=add(j2.g,S2,'big','Elbow motor (270°)','A DS5160 that turns 270° instead of 180°. It carries the forearm, the hand and whatever you pick up.',move(turn(servoXL(tag6027)),0,122,28.5),[0,44,72],{size:'Body 65 × 30 × 48 mm, 82 mm across the ears',grams:158,facts:{Weight:'158 g',Strength:'58 kg·cm at 6 V',Buy:'DS5160, 270° version, 18-tooth shaft'}});
 add(j2.g,S2,'hard','Elbow pin screw','One screw from inside, up the middle of the printed elbow pin. The steel takes the bending, so the printed layers can not split.',front(screw(1.5,12),0,122,-28),[0,44,-100],M);
 add(j2.g,S2,'hard','Elbow motor screws','Four screws from behind the ears into the studs on the upper arm.',[65,140].flatMap(y=>[-8.5,8.5].flatMap(x=>back(screw(2,12,true),x,y,7.6))),[0,44,18],M);
 add(j2.g,S2,'print','Upper arm cable clips','Two bridges that hold the cables against the back of the arm, so nothing snags when it moves.',[...clip(9.5,-33,-58,30,37),...clip(9.5,-33,-58,66,73)],[0,44,-170],{...DARK,...M});
@@ -415,19 +438,19 @@ add(j3.g,S3,'hard','Elbow motor disc','Joins the elbow motor to the elbow fork.'
 add(j3.g,S3,'bearing','Elbow bearing','A skateboard bearing that supports the back of the elbow.',bearing(4,11,-41,-34,7).map(x=>(toZ(geo(x)),x)),[0,0,-85],{grams:12,size:'8 mm hole, 22 mm across, 7 mm thick',facts:{Buy:'608 bearing'}});
 add(j3.g,S3,'print','Elbow fork','Wraps around the elbow and makes a floor for the forearm motor.',
   [exZ(forkS([[0,0,6.3],...four(12,(x,y)=>[[x,y,1.7]])]),34,41,1.2,24),exZ((()=>{const s=new T.Shape(),k=6.3,u=Math.acos(k/15);s.moveTo(k,0);s.lineTo(k,-15*Math.sin(u));s.absarc(0,0,15,-u,PI+u,false);s.lineTo(-k,0);s.absarc(0,0,k,PI,0,true);s.closePath();return punch(s,four(12,(x,y)=>[[x,y,1.7]]))})(),31.5,34.6,.2),exZ(JAW(),-41,-34.4,1,24),exX([[34.6,40.8],[30.8,40.8],[34.6,32]],-39.8,13.4,.3),exX([[34.6,41],[21,41],[34.6,25]],-40.5,-21.5,.3),exX([[36.5,45],[44.5,45],[44.5,41.5],[39.2,28],[36.5,28]],-38,17.4,0),
-   exZ(P([[13.4,40.6],[18,44.4],[18,45],[13.4,45]]),-40,38.5,.1),exZ(P([[-40.8,34.6],[-3,34.6],[11,40.4],[-40.8,40.4]]),-40.5,34.6,0),exY(P(cut8(-41,14,-41,39.5,2),.6,[[-30,27,1.25],[10,27,1.25],[-30,-17,1.25],[10,-17,1.25]]),40.1,45,.6)],[0,0,0]);
+   exZ(P([[13.4,40.6],[18,44.4],[18,45],[13.4,45]]),-40,38.5,.1),exZ(P([[-40.8,34.6],[-3,34.6],[11,40.4],[-40.8,40.4]]),-40.5,34.6,0),exY(P(cut8(-41,14,-41,39.5,2),.6,[[-30,27,1.25],[-10,27,1.25],[10,27,1.25],[-30,-17,1.25],[-10,-17,1.25],[10,-17,1.25]]),40.1,45,.6)],[0,0,0]);
 add(j3.g,S3,'hard','Elbow screws','Four screws from the elbow fork into the elbow motor disc.',four(12,(x,y)=>front(screw(1.5,12),x,y,41)),[0,0,140],M);
 add(j3.g,S3,'print','Elbow cap','Held by two small dots of glue. It covers the screws on the front of the elbow.',cap3(17,41),[0,0,170],{...DARK,...M});
-const FA=[-41,18.3,-39,38.5,11], FB=[-41,21.5,-27,27,9], TILT=Math.atan(11.5/29);
+const FA=[-41,18.3,-39,38.5,11], FB=[-41.8,21.5,-27,27,9], TILT=Math.atan(11.5/29);
 add(j3.g,S3,'print','Forearm casing','Grips the forearm motor and carries the load past it. The back is open so the cables can get out.',
-  [...loft(FA,FB,45,74,2.6,[0]),...[-1,1].map(s=>exZ(P(R(-38,17.7,45,73.8),1,[]),...(s<0?[-13.4,-10.4]:[10.4,13.4]),.4)),exX(R(-10.8,10.8,45,73.8),-38,-31.2,.6),exX(R(-10.8,10.8,56,73.8),10.9,17.7,.6),
-   ...[-1,1].map(s=>exY(P(R(-38,17.7,...(s<0?[-21,-10.4]:[10.4,31])),2,[[-30,s<0?-17:27,1.7],[10,s<0?-17:27,1.7]]),45,50)),...[-1,1].flatMap(s=>[[-38,-33.3],[-26,6],[13.6,17.7]].map(([a,b])=>exX([[s*12.8,49.6],[s*(s<0?19.5:20.5),49.6],[s*(s<0?19.5:20.5),51],[s*13.6,62],[s*12.8,62]],a,b,.3))),((d)=>(d.g.rotateX(-TILT).translate(-9.75,59.5,32.85),d))(sign(24,12,'DANGER',['DO NOT TOUCH','WHEN MOVING'],PI/2)),
+  [...loft(FA,FB,45,74,2.6,[0]),...[-1,1].map(s=>exZ(P(R(-38,17.7,45,73.8),1,[]),...(s<0?[-13.4,-10.4]:[10.4,13.4]),.4)),exX(R(-10.8,10.8,45,73.8),-38,-31.2,.6),exX(R(-10.8,10.8,57.4,73.8),10.9,17.7,.6),
+   ...[-1,1].map(s=>exY(P(R(-38,17.7,...(s<0?[-21,-10.4]:[10.4,31])),2,[-30,-10,10].map(x=>[x,s<0?-17:27,1.7])),45,50)),...[-1,1].flatMap(s=>[[-38,-33.3],[-26,-14.2],[-5.8,6],[13.6,17.7]].map(([a,b])=>exX([[s*12.8,49.6],[s*(s<0?19.5:20.5),49.6],[s*(s<0?19.5:20.5),51],[s*13.6,62],[s*12.8,62]],a,b,.3))),((d)=>(d.g.rotateX(-TILT).translate(-9.75,59.5,32.85),d))(sign(24,12,'DANGER',['DO NOT TOUCH','WHEN MOVING'],PI/2)),
    ...col(0x1b1d20,...[-1,1].map(s=>raw(at(zcyl(1.5,-.4,.5).rotateX(-TILT),-9.75+s*18,66,30.3))))],[0,46,0]);
-add(j3.g,S3,'hard','Forearm casing bolts','Four bolts that fix the casing to the elbow fork.',[[-30,27],[10,27],[-30,-17],[10,-17]].flatMap(([x,z])=>move(screw(1.5,10),x,50,z)),[0,70,22],M);
+add(j3.g,S3,'hard','Forearm casing bolts','Six bolts that fix the casing to the elbow fork.',[[-30,27],[-10,27],[10,27],[-30,-17],[-10,-17],[10,-17]].flatMap(([x,z])=>move(screw(1.5,12),x,50,z)),[0,70,22],M);
 const m4=add(j3.g,S3,'big','Forearm motor','A DS3218. It rolls everything beyond it, like turning a door handle. With the wrist bent sideways it has to hold the hand and the load.',move(servo(true,tag20),0,90,0),[0,84,0],DS(180,'DS3218',18));
 add(j3.g,S3,'print','Forearm nose','Holds the wrist flange in a groove, so the plastic carries the weight of the hand and the motor shaft only turns it.',
-  [exY(P(cut8(-41,21.5,-27,27,9),.6,[[0,0,13],[-34.9,-5,1.7],[-34.9,5,1.7],[14.6,-5,1.7],[14.6,5,1.7]]),84.4,88.4,.3),...loft(FB,[-25,25,-25,25,14.6],74,97,2.4),...[-1,1].flatMap(s=>[[-38,-31.2],[10.9,17.7]].map(([a,b])=>rbox(a,b,76.4,84.8,...(s<0?[-9.6,-1.5]:[1.5,9.6]),.4))),ring(19.4,23.9,88,97),exY(disc(19.8,[{w:bite(17.4,1,[[14.6,5,3.2],[14.6,-5,3.2]]),r:0}]),91,92.7,.2,32)],[0,122,0]);
-add(j3.g,S3,'hard','Forearm motor screws','Four long screws through the nose and the motor\'s ears into the casing.',[[-34.9,-5],[-34.9,5],[14.6,-5],[14.6,5]].flatMap(([x,z])=>move(screw(1.5,25,true),x,88.4,z)),[0,140,0],M);
+  [...[[[{w:R(-30.4,10.4,-10.3,10.3),r:.6}],84.4,86.9],[[[0,0,13]],86.8,88.6]].map(([q,a,b])=>exY(P(cut8(-41,21.5,-27,27,9),.6,[...q,[-34.75,-5,1.7],[-34.75,5,1.7],[14.75,-5,1.7],[14.75,5,1.7]]),a,b,0)),...loft(FB,[-25,25,-25,25,14.6],74,97,2.4),...[-1,1].flatMap(s=>[[-38,-30.6],[10.6,17.7]].map(([a,b])=>rbox(a,b,77.05,84.8,...(s<0?[-10.6,-1.5]:[1.5,10.6]),.4))),ring(19.4,23.9,88,97),exY(disc(19.8,[{w:bite(17.4,1,[[14.75,5,3.2],[14.75,-5,3.2]]),r:0}]),91,92.7,.2,32)],[0,122,0]);
+add(j3.g,S3,'hard','Forearm motor screws','Four long screws through the nose and the motor\'s ears into the casing.',[[-34.75,-5],[-34.75,5],[14.75,-5],[14.75,5]].flatMap(([x,z])=>move(screw(1.5,25,true),x,88.6,z)),[0,140,0],M);
 const half2=a=>{const s=new T.Shape();s.absarc(0,0,23.9,a+.02,a+PI-.02,false);s.absarc(0,0,14.9,a+PI-.02,a+.02,true);s.closePath();return exY(punch(s,[.785,2.356].map(b=>[21.6*Math.cos(a+b),21.6*Math.sin(a+b),1.1])),97.2,100,.4,24)};
 add(j3.g,S3,'print','Wrist ring (two halves)','Closes over the wrist flange. It comes in two halves so it can go on last.',[half2(0),half2(PI)],[0,150,0],{...DARK,...M});
 add(j3.g,S3,'hard','Wrist ring screws','Four small screws that hold the ring down.',[1,3,5,7].flatMap(i=>move(screw(1,8),21.6*Math.cos(i*PI/4),100,21.6*Math.sin(i*PI/4))),[0,170,0],M);
@@ -437,23 +460,23 @@ const S4='Wrist', YW=52, NS=q=>[[5.8,10.4],[5.8,-10.4],[-5.8,10.4],[-5.8,-10.4]]
 // solid columns for the four long hand screws
 const cols4=(y0,y1)=>NS(1.7).map(([x,z,q])=>{const k=Math.sign(z);return exY(P((x>0?[[2.4,7],[9.2,7],[9.2,12.1],[6.4,14.9],[2.4,14.9]]:[[-9.2,7],[-2.4,7],[-2.4,14.9],[-9.2,14.9]]).map(([a,b])=>[a,b*k]),0,[[x,z,q]]),y0,y1,0)});
 add(j4.g,S4,'hard','Forearm motor disc','Joins the forearm motor to the wrist housing.',move(horn(true),0,-3,0),[0,50,0],M);
-add(j4.g,S4,'hard','Forearm disc screws','Four screws from below that fix the motor disc to the wrist housing. Fit them before the housing goes into the nose.',four(7,(x,z)=>up(screw(1.5,8),x,-2.5,z)),[0,44,0],M);
+add(j4.g,S4,'hard','Forearm disc screws','Four screws from below that fix the motor disc to the wrist housing. Fit them before the housing goes into the nose.',four(7,(x,z)=>up(screw(1.5,10),x,-2.5,z)),[0,44,0],M);
 const wr=(h,a1=180-TG(16.5,36-YW,20.6,1)/RAD)=>dome(0,YW,20.6,TG(16.5,36-YW,20.6,1)/RAD,a1,[[-16.5,13],[16.5,13],[16.5,36]],[[-16.5,36]],h);
 add(j4.g,S4,'print','Wrist housing','Turns with the forearm motor and holds the wrist tilt motor. The round flange at the bottom runs in the forearm nose.',
-  [exY(disc(19),0,4,.5,28),cyl(14.4,3.6,10,48),exY(P([[-12,-23.5],[12,-23.5],[21,-14.5],[21,6],[7,20],[-7,20],[-21,6],[-21,-14.5]],.8),9.6,14.8,1.2),exZ(wr(),-23.5,-19.3,1,20),exZ(wr([{w:R(-10.3,10.3,YW-31,YW+10.7),r:.4}]),-8,7.8,1.2,20),
-   exZ(dome(0,YW,20.4,TG(16.3,36-YW,20.4,1)/RAD,62,[[-16.3,13.2],[16.3,13.2],[16.3,36]],[[10.5,YW+17],[10.5,YW-31.2],[-16.3,YW-31.2]]),-19.6,-7.6,0,16),at(zcyl(5.8,-24.3,-23.3),0,YW,0),at(zcyl(3.9,-30.5,-24),0,YW,0)],[0,72,0]);
+  [exY(disc(19),0,4,.5,28),cyl(14.4,3.6,10,48),exY(P([[-12,-25.6],[12,-25.6],[21,-16.6],[21,6],[7,20],[-7,20],[-21,6],[-21,-16.6]],.8),9.6,14.8,1.2),exZ(wr(),-25.6,-20.3,1,20),exZ(wr([{w:R(-10.3,10.3,YW-31,YW+10.7),r:.4}]),-8,7.8,1.2,20),
+   exZ(dome(0,YW,20.4,TG(16.3,36-YW,20.4,1)/RAD,62,[[-16.3,13.2],[16.3,13.2],[16.3,36]],[[10.5,YW+17],[10.5,YW-31.2],[-16.3,YW-31.2]]),-20.5,-7.6,0,16),at(zcyl(5.8,-26.4,-25.3),0,YW,0),at(zcyl(3.9,-32.6,-26),0,YW,0)],[0,72,0]);
 const m5=add(j4.g,S4,'big','Wrist tilt motor','A DS3218. It tilts the hand up and down.',move(turn(servo(true,tag20)),0,YW,24),[0,72,60],DS(180,'DS3218',18));
-add(j4.g,S4,'hard','Wrist tilt motor screws','Four screws that hold the wrist tilt motor in the wrist housing.',move(turn(earScrews(true)),0,YW,24),[0,72,90],M);
-add(j4.g,S4,'print','Wrist cable clip','Holds the last three cables behind the wrist.',clip(7.5,-23.5,-42,14,20),[0,72,-50],{...DARK,...M});
+add(j4.g,S4,'hard','Wrist tilt motor screws','Four screws that hold the wrist tilt motor in the wrist housing.',move(turn(earScrews(true,-13.05)),0,YW,24),[0,72,90],M);
+add(j4.g,S4,'print','Wrist cable clip','Holds the last three cables behind the wrist.',clip(7.5,-25.6,-44.1,14,20),[0,72,-50],{...DARK,...M});
 add(j5.g,S4,'hard','Wrist tilt motor disc','Joins the wrist tilt motor to the wrist fork.',move(turn(horn(true)),0,0,24),[0,0,80],M);
-add(j5.g,S4,'bearing','Wrist bearing','A second skateboard bearing. It holds the back of the wrist, so the motor shaft doesn\'t bend.',bearing(4,11,-31,-24,7).map(x=>(toZ(geo(x)),x)),[0,0,-60],{grams:12,size:'8 mm hole, 22 mm across, 7 mm thick',facts:{Buy:'608 bearing'}});
+add(j5.g,S4,'bearing','Wrist bearing','A second skateboard bearing. It holds the back of the wrist, so the motor shaft doesn\'t bend.',bearing(4,11,-33.1,-26.1,7).map(x=>(toZ(geo(x)),x)),[0,0,-60],{grams:12,size:'8 mm hole, 22 mm across, 7 mm thick',facts:{Buy:'608 bearing'}});
 const wf=h=>{const s=new T.Shape();s.absarc(0,0,16.5,TG(-24,20,16.5,1),PI*2,false);s.lineTo(16.5,30);s.lineTo(-24,30);s.lineTo(-24,20);s.closePath();return punch(s,h)};
 add(j5.g,S4,'print','Wrist fork','Swings with the wrist tilt motor and carries the last motor and the gripper.',
-  [exZ(wf([[0,0,3.4],...four(7,(x,y)=>[[x,y,1.7]])]),27,31.5,1,20),exZ(jaw(16.5,11.1,4.3,TG(-24,20,16.5,1),PI*2,[[16.5,30],[-24,30],[-24,20]]),-31,-24.6,1,20),exX([[27.5,26],[20,26],[27.5,17.6]],-22.8,15.8,.3),exX([[-25,26],[-19.5,26],[-25,19.5]],-22.8,15.8,.3),exY(P(cut8(-24,17,-31,31.5,2.4),.6,[[-16,11.4,.8],[-16,-11.4,.8],...NS(1.25)]),25.8,30,.5)],[0,10,0]);
+  [exZ(wf([[0,0,3.4],...four(7,(x,y)=>[[x,y,1.7]])]),27,31.5,1,20),exZ(jaw(16.5,11.1,4.3,TG(-24,20,16.5,1),PI*2,[[16.5,30],[-24,30],[-24,20]]),-33.4,-26.7,1,20),exX([[27.5,24],[20,24],[27.5,16.5]],-22.8,15.8,.3),exX([[-27,24],[-20.5,24],[-20.5,22.6],[-27,21.3]],-22.8,15.8,.3),exY(P(cut8(-24,17,-33.4,31.5,2.4),.6,[[-16,11.4,.8],[-16,-11.4,.8],...NS(1.25)]),23,27.3,.5),exY(P(cut8(-24,17,-33.4,31.5,2.4),.6,[{w:R(-17.4,8.4,-6.4,6.4),r:.4},[-16,11.4,.8],[-16,-11.4,.8],...NS(1.25)]),27.2,30,0)],[0,10,0]);
 add(j5.g,S4,'hard','Wrist screws','Four screws from the wrist fork into the wrist tilt motor disc.',four(7,(x,y)=>front(screw(1.5,8),x,y,31.5)),[0,10,104],M);
 add(j5.g,S4,'print','Wrist cap','Held by two small dots of glue. It covers the screws on the front of the wrist.',cap3(13.5,31.5),[0,10,130],{...DARK,...M});
 add(j5.g,S4,'print','Hand casing','Grips the wrist spin motor upright on the wrist fork. The back is open for the cable.',
-  [...loft([-24,17,-31,31.5,8],[-23,12.5,-16.5,16.5,6.5],30,46,2,[0]),...[-1,1].flatMap(s=>[exZ(P(R(-22.2,11,30,46),.8),...(s<0?[-8.9,-6.4]:[6.4,8.9]),.4),exY(P(R(-22.2,11,...(s<0?[-14,-8.6]:[8.6,14])),1.2,[[-16,s*11.4,1.1],[5.8,s*10.4,1.7],[-5.8,s*10.4,1.7]]),30,32)]),
+  [...loft([-24,17,-33.4,31.5,8],[-23,12.5,-16.5,16.5,6.5],30,46,2.4,[0]),...[-1,1].flatMap(s=>[exZ(P(R(-22.2,11,30,46),.8),...(s<0?[-8.9,-6.4]:[6.4,8.9]),.4),exY(P(R(-22.2,11,...(s<0?[-14,-8.6]:[8.6,14])),1.2,[[-16,s*11.4,1.1],[5.8,s*10.4,1.7],[-5.8,s*10.4,1.7]]),30,32)]),
    exX(R(-6.6,6.6,30,46),-22.2,-17.3,.5),exX(R(-6.6,6.6,39,46),6.1,11,.5),...cols4(31.8,46)],[0,40,0]);
 add(j5.g,S4,'hard','Hand casing bolts','Two small bolts that hold the casing on the wrist fork until the long hand screws go in.',[[-16,11.4],[-16,-11.4]].flatMap(([x,z])=>move(screw(1,6),x,32,z)),[0,56,14],M);
 const m6=add(j5.g,S4,'small','Wrist spin motor','An MG90S. It rolls the gripper. This is the sixth axis.',move(servo(false),0,59.5,0),[0,64,0],SMALL);
@@ -469,18 +492,18 @@ add(j5.g,S4,'hard','Hand bearing cap screws','Four small screws for the bearing 
 const S5='Gripper';
 add(j6.g,S5,'hard','Wrist spin motor arm','Joins the wrist spin motor to the palm.',move(horn(false),0,-14,0),[0,8,0],M);
 add(j6.g,S5,'hard','Palm screws','Two small screws from below that fix the motor arm to the palm. The arm also stops the palm from pulling out of the bearing.',[-5.5,5.5].flatMap(x=>up(screw(1,6),x,-14,0)),[0,2,0],M);
-const palm=P(cut8(-31,27.4,3.6,42,6),.8,[{s:[12,11,18,11,2.6]},{s:[-20,11,-14,11,2.6]},[-12,30,7.2]]);
+const palm=[[{w:R(-22.4,18.4,19.6,40.4),r:.6},0,1.3,0],[[-12,30,7.2],1.2,4,.6]].map(([h,a,b,c])=>exZ(P(cut8(-31,27.4,3.6,42,6),.8,[{s:[12,11,18,11,2.6]},{s:[-20,11,-14,11,2.6]},h]),a,b,c,20));
 add(j6.g,S5,'print','Palm','Holds the gripper motor behind it and both fingers in front. The round stub at the bottom sits in the hand bearing.',
-  [cyl(7.45,-11.5,.4,40),cyl(9.6,-2.5,1,40),exY(disc(15,[]),.4,4,.6,24),exY(P(cut8(-24,24,-15,4,5),.6),.4,4,.5),exZ(palm,0,4,.6,20),...[23,-26.6].flatMap(x=>[[8,28.6,-9.2,-5],[31.4,38.4,-9.2,-5],[8,38.4,-5.1,.6]].map(([a,b,c,d])=>exZ(P(R(x-3.2,x+3.2,a,b),1.2,[25,35].filter(y=>y>a&&y<b).map(y=>[x,y,1.25])),c,d,0))),exX([[.6,19.7],[-7.5,19.7],[-14.5,8],[-14.5,2],[.6,2]],-24.5,23,.4),...[7,20].map(x=>exX([[.4,3.8],[.4,17],[x>10?-1:-11,3.8]],x-1.2,x+1.2,.3)).slice(0,1),at(zring(1.6,4,3.8,7.4),12,30,0)],[0,36,0],{...DARK,...Z});
+  [cyl(7.45,-11.5,.4,40),cyl(9.6,-2.5,1,40),exY(disc(15,[]),.4,4,.6,24),exY(P(cut8(-24,24,-15,4,5),.6),.4,4,.5),...palm,...[22.75,-26.75].flatMap(x=>[[8,28.6,-8.55,-5],[31.4,38.4,-8.55,-5],[8,38.4,-5.1,.6]].map(([a,b,c,d])=>exZ(P(R(x-3.2,x+3.2,a,b),1.2,[25,35].filter(y=>y>a&&y<b).map(y=>[x,y,1.25])),c,d,0))),exX([[.6,19.7],[-7.5,19.7],[-14.5,8],[-14.5,2],[.6,2]],-24.5,23,.4),...[7,20].map(x=>exX([[.4,3.8],[.4,17],[x>10?-1:-11,3.8]],x-1.2,x+1.2,.3)).slice(0,1),at(zring(1.6,4,3.8,7.4),12,30,0)],[0,36,0],{...DARK,...Z});
 const flip=gs=>(gs.forEach(g=>geo(g).rotateZ(PI/2)),gs);
 const m7=add(j6.g,S5,'big','Gripper motor','A DS3218. It opens and closes the fingers, and squeezes hard enough to hold 500 g. It doesn\'t count as an axis, because it doesn\'t move the hand.',move(flip(turn(servo(true,tag20))),-12,30,4.5),[0,36,-62],DS(180,'DS3218',18));
-add(j6.g,S5,'hard','Gripper motor screws','Four screws from behind the ears into the palm.',[22.9,-26.6].flatMap(x=>[25,35].flatMap(y=>back(screw(1.5,10,true),x,y,-11.7))),[0,36,-98],M);
+add(j6.g,S5,'hard','Gripper motor screws','Four screws from behind the ears into the palm.',[22.75,-26.75].flatMap(x=>[25,35].flatMap(y=>back(screw(1.5,10,true),x,y,-11.7))),[0,36,-98],M);
 add(j7.g,S5,'hard','Gripper motor disc','Joins the gripper motor to the left finger.',move(turn(horn(true)),0,0,4.6),[0,36,36],M);
 add(j7.g,S5,'hard','Left finger screws','Four screws from the left finger into the gripper motor disc.',four(7,(x,y)=>front(screw(1.5,8),x,y,12.6)),[-22,56,105],M);
 const finger=m=>{const s=new T.Shape(), n=14, a0=m>0?0:PI/n; let first=true;       // geared round end
   for(let i=0;i<n;i++)[[10.7,0],[10.8,.2],[12.2,.31],[13,.4],[13,.6],[12.2,.69],[10.8,.8]].forEach(([r,f])=>{const a=a0+(i+f-.5)*2*PI/n,x=r*Math.cos(a),y=r*Math.sin(a);first?s.moveTo(x,y):s.lineTo(x,y);first=false});
   s.closePath(); punch(s,[[0,0,1.7],...(m>0?four(7,(x,y)=>[[x,y,1.7]]):[])]);
-  const arm=P([[-10.5,-1,0],[-4,1.8,0],[4,8.6,0],[-4,27,5],[11.6,45,3],[11.6,62,1.5],[7,62,1.5],[4,49,5],[-13,30,5]].map(([x,y,r])=>[m*x,y,r]),0,[...(m>0?[[-4.95,4.95,1.7]]:[]),[m*-8,29.2,2],[m*-2.6,35.2,1.7],[m*2.6,41.2,1.5]]);
+  const arm=P([[-10.5,-1,0],[-4,1.8,0],[4,8.6,0],[-4,27,5],[11.6,45,3],[11.6,62,1.5],[7,62,1.5],[4,49,5],[-14.5,29,7],[-13,16,8]].map(([x,y,r])=>[m*x,y,r]),0,m>0?[[-4.95,4.95,1.7]]:[]);
   const pad=[[7.6,46],[7.6,62]];for(let y=62;y>46.1;y-=2)pad.push([11.7,y-.3],[11.7,y-1.2],[10.9,y-1.5],[10.9,y-1.9]);     // ridged grip
   return [exZ(s,7.6,12.6,.35),exZ(arm,7.7,12.5,.6),exZ(P(pad.map(([x,y])=>[m*x,y]),0),3,17,0)]};
 add(j7.g,S5,'print','Left finger (powered)','Turned by the gripper motor. Its gear teeth push the right finger the opposite way.',finger(1),[-22,56,60],{...DARK,...Z});
@@ -612,12 +635,12 @@ const fork=(c,strip,i,front,big)=>{const q=Q(strip.o,TX(i),14.4,strip===s5?-49:-
 const SIGC=[[0xf2c71a,'yellow'],[0x2a9a4c,'green'],[0x2769d6,'blue'],[0x7f3fb5,'purple'],[0xf0f0ec,'white'],[0xff8420,'orange'],[0x8d949b,'grey']];
 const sig=[[-1,7],[-1,8],[-1,9],[1,6],[1,5],[1,4],[1,1]];         // which ESP32 pin row and position each signal uses
 const from=[[m1,[13,8,0],[Q(root,24,10,-10),Q(root,20,9,-34),Q(root,4,22,-46),Q(root,1,26,-60)],'B1'],
- [m2,[0,S+16,-25],[Q(j1.g,-9,S+19,-26),Q(j1.g,-20,S+12,-26),Q(j1.g,-23,110,-26),Q(j1.g,-25,95,-32),Q(j1.g,-19,90,-48)],'S1'],
+ [m2,[GX-16.5,GY,-33.5],[Q(j1.g,GX-17,GY,-39),Q(j1.g,-36,GY-3,-47),Q(j1.g,-24,93,-52)],'S1'],
  [m3,[0,138,-18.5],[Q(j2.g,-9,140,-19),Q(j2.g,-23,130,-20),Q(j2.g,-26,100,-32),Q(j2.g,-18,90,-55)],'U1'],
- [m4,[13,50.5,0],[Q(j3.g,17.5,51,-6),Q(j3.g,16,53,-22)],'F2'],
- [m5,[0,65,-15.5],[Q(j4.g,-9,68,-14),Q(j4.g,-18,60,-14),Q(j4.g,-21,44,-19),Q(j4.g,-17,32,-29)],'W1'],
- [m6,[7.6,34.5,0],[Q(j5.g,13,34.5,-4),Q(j5.g,12,36,-18)],'R1'],
- [m7,[-25,30,-34],[Q(j6.g,-32,27,-35),Q(j6.g,-27,15,-36),Q(j6.g,-14,9,-33)],'P1']];
+ [m4,[13,54.6,0],[Q(j3.g,17.5,51,-6),Q(j3.g,16,53,-22)],'F2'],
+ [m5,[0,65,-11.4],[Q(j4.g,-9,68,-12),Q(j4.g,-18,60,-14),Q(j4.g,-21,44,-19),Q(j4.g,-17,32,-29)],'W1'],
+ [m6,[7.6,31,0],[Q(j5.g,13,32.4,-4),Q(j5.g,12,36,-18)],'R1'],
+ [m7,[-25,30,-31],[Q(j6.g,-32,27,-32),Q(j6.g,-27,15,-36),Q(j6.g,-14,9,-33)],'P1']];
 const jump=(c,r,...pts)=>({c,r,pts});
 const pinTop=(m,[x,z],off=0)=>SENS[m].big?[Q(tr,x,20,94),Q(SENS[m].o.o,x,13,z-6),Q(SENS[m].o.o,x,11.5,z-3.2)]:[Q(SENS[m].o.o,x,24,z-3),Q(SENS[m].o.o,x,20,z),Q(SENS[m].o.o,x,16,z)];
 const motorIn=(i,y,zi)=>{const s=SENS[i],[x,z]=s.out(),k=s.k;return s.big?[Q(tr,-137,y,zi),Q(tr,-143,y+6,zi+1),Q(tr,-139+k*.6,20+k,72),...pinTop(i,[x,z])]:[Q(tr,-137,y,zi),Q(tr,-143,y+6,zi+1),Q(tr,-140-k*1.2,15+k*1.5,78),...(x>-150?[]:[Q(tr,-150,14+k*1.5,96.2)]),...(x>-175?[]:[Q(tr,x+14,14+k*1.5,96.2)]),...pinTop(i,[x,z])]};
@@ -687,9 +710,9 @@ const lay=()=>{scene.updateMatrixWorld();layS();cables.forEach(c=>{c.o.visible=s
     c.o.worldToLocal(c.mid.copy(P0.C[Math.floor(n/2)]))}
   c.wires.forEach((w,i)=>{if(w.k!=null)return;const W=w.pts.map(wp),P0=path(W,W.length*8,V(0,0,1));hose(w,P0);w.len=P0.L[P0.L.length-1];if(!c.trunk&&!i)c.o.worldToLocal(c.mid.copy(W[Math.floor(W.length/2)]))})})};
 
-const springs=(()=>{const o=new T.Group();scene.add(o);const p=register({o,ms:{},edge:null,section:S1,kind:'hard',name:'Balance springs',what:'Two pull springs that hold up most of the arm\'s own weight, like the springs on a desk lamp. The shoulder motor then has its strength free for the load.',fixed:1,mid:V(0,0,0),off:V(0,0,0),pull:V(0,0,0),size:'25 mm long at rest, 5 mm wide',facts:{Pull:'0.6 kg each before they stretch, about 0.8 kg at 47 mm',Buy:'Pull spring with a hook at each end'}});p.ms.own=mat(0xc4c9ce,'hard');
-  p.w=[-SX,SX].map(x=>{const mesh=new T.Mesh(new T.BufferGeometry(),p.ms.own);mesh.castShadow=true;mesh.frustumCulled=false;mesh.userData.p=p;o.add(mesh);return{x,r:.45,mesh}});return p})();
-const layS=()=>{springs.o.visible=e<.02&&!springs.hid;if(!springs.o.visible)return;springs.w.forEach(w=>{const a=j1.g.localToWorld(V(w.x,S+HOOK,37.5)),b=j2.g.localToWorld(V(w.x,PEG,37.5)),d=b.clone().sub(a),L=d.length(),t=d.clone().normalize(),n=V(0,0,1).transformDirection(j1.g.matrixWorld),s=V(0,0,0).crossVectors(t,n).normalize(),pts=[],N=14*12;
+const springs=(()=>{const o=new T.Group();scene.add(o);const p=register({o,ms:{},edge:null,section:S1,kind:'hard',name:'Balance springs',what:'Four pull springs, two on each side, that hold up most of the arm\'s own weight, like the springs on a desk lamp. The shoulder motor then has its strength free for the load.',fixed:1,mid:V(0,0,0),off:V(0,0,0),pull:V(0,0,0),size:'25 mm long at rest, 5 mm wide',facts:{Pull:'0.6 kg each before they stretch, about 0.8 kg at 47 mm',Buy:'Pull spring with a hook at each end'}});p.ms.own=mat(0xc4c9ce,'hard');
+  p.w=[[-SX,0],[SX,0],[-SX,1],[SX,1]].map(([x,ly])=>{const mesh=new T.Mesh(new T.BufferGeometry(),p.ms.own);mesh.castShadow=true;mesh.frustumCulled=false;mesh.userData.p=p;o.add(mesh);return{x,ly,r:.45,mesh}});return p})();
+const layS=()=>{springs.o.visible=e<.02&&!springs.hid;if(!springs.o.visible)return;springs.w.forEach(w=>{const a=j1.g.localToWorld(V(w.x,S+HOOK,LZ[w.ly])),b=j2.g.localToWorld(V(w.x,PEG,LZ[w.ly])),d=b.clone().sub(a),L=d.length(),t=d.clone().normalize(),n=V(0,0,1).transformDirection(j1.g.matrixWorld),s=V(0,0,0).crossVectors(t,n).normalize(),pts=[],N=14*12;
     n.crossVectors(s,t);for(let i=0;i<=N;i++){const u=i/N,q=i/12*2*PI,r=u<.04||u>.96?.6:2.7;pts.push(a.clone().addScaledVector(t,3+(L-6)*u).addScaledVector(s,Math.cos(q)*r).addScaledVector(n,Math.sin(q)*r))}
     pts.unshift(a.clone().addScaledVector(t,-2.4).addScaledVector(n,1));pts.push(b.clone().addScaledVector(t,2.4).addScaledVector(n,1));hose(w,path(pts,N+20,V(0,0,1)))});springs.o.worldToLocal(springs.mid.copy(j2.g.localToWorld(V(0,PEG-10,38))))};
 // ---------- dials on the joints ----------
@@ -706,30 +729,30 @@ J.forEach(j=>{const g=j.ui=new T.Group(), r=j.dial[0], lo=A(j,j.min), hi=A(j,j.m
 
 // ---------- sizes drawn on the arm ----------
 const dimMat=overlay(new T.LineBasicMaterial({color:0xf4f4f4}));
-const dims=[[root,V(0,0,62),V(0,S,62),'Table to shoulder 140 mm'],[root,V(-92,1,86),V(88,1,86),'Base slab 180 mm'],[j2.g,V(-32,0,32),V(-32,122,32),'Upper arm 122 mm'],[j3.g,V(-46,0,41),V(-46,145,41),'Elbow to wrist 145 mm'],[j5.g,V(34,0,18),V(34,165.4,18),'Wrist to fingertip 165 mm'],[root,V(-262,2,104),V(-98,2,104),'Tray 164 mm']].map(([f,a,b,t])=>{
+const dims=[[root,V(0,0,62),V(0,S,62),'Table to shoulder 145 mm'],[root,V(-92,1,86),V(88,1,86),'Base slab 180 mm'],[j2.g,V(-32,0,32),V(-32,122,32),'Upper arm 122 mm'],[j3.g,V(-46,0,41),V(-46,145,41),'Elbow to wrist 145 mm'],[j5.g,V(34,0,18),V(34,165.4,18),'Wrist to fingertip 165 mm'],[root,V(-262,2,104),V(-98,2,104),'Tray 164 mm']].map(([f,a,b,t])=>{
   const d=b.clone().sub(a).normalize(), n=Math.abs(d.x)>.5?V(0,4,0):V(4,0,0), l=new T.LineSegments(new T.BufferGeometry().setFromPoints([a,b,a.clone().add(n),a.clone().sub(n),b.clone().add(n),b.clone().sub(n)]),dimMat);
   l.renderOrder=19;f.add(l);const tag=el('span',t,$('tags'));tag.className='dim';tag.hidden=true;return{f,l,tag,m:a.clone().add(b).multiplyScalar(.5)}});
 
-const areas=[['Base',root,0,34,56],['Shoulder',j2.g,0,0,37],['Upper arm',j2.g,0,46,33],['Elbow',j3.g,0,0,46],['Forearm',j3.g,-8,62,34],['Wrist',j5.g,0,0,37],['Gripper',j6.g,0,46,14],['ESP32',esp.o,X0,22,ZC],['Terminal strips',s5.o,-204,16,-49],['Converter',buck.o,BKX,27,BKZ],['Power adapter',psu.o,-194,37,-160],['Current sensors',SENS[4].o.o,-196,18,112]].map(([t,f,x,y,z])=>{const tag=el('span',t,$('tags'));tag.hidden=true;return{t,f,p:V(x,y,z),tag}});
+const areas=[['Base',root,0,34,56],['Shoulder',j1.g,0,S,60],['Upper arm',j2.g,0,46,33],['Elbow',j3.g,0,0,46],['Forearm',j3.g,-8,62,34],['Wrist',j5.g,0,0,37],['Gripper',j6.g,0,46,14],['ESP32',esp.o,X0,22,ZC],['Terminal strips',s5.o,-204,16,-49],['Converter',buck.o,BKX,27,BKZ],['Power adapter',psu.o,-194,37,-160],['Current sensors',SENS[4].o.o,-196,18,112]].map(([t,f,x,y,z])=>{const tag=el('span',t,$('tags'));tag.hidden=true;return{t,f,p:V(x,y,z),tag}});
 // ---------- state ----------
 let e=0, goal=null, sel=null, only=null, dirty=true, relay=true, life=false, cal=1, active=null, printCol='Yellow and black', msgT=0;
 const showing={Names:false,Sizes:false,Ruler:true,Dials:true,Cables:true,Grid:true};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>$('msg').hidden=true,2600)};
-const swing=()=>{J.forEach(j=>{j.g.position.copy(j.pos).addScaledVector(j.gap,e);j.g.rotation[j.axis]=ang(j)*RAD*(j===j7?1:1-e);j.g.updateMatrix()});fR.rotation.z=-ang(j7)*RAD;fR.updateMatrix()};
+const swing=()=>{J.forEach(j=>{j.g.position.copy(j.pos).addScaledVector(j.gap,e);j.g.rotation[j.axis]=ang(j)*RAD*(j===j7?1:1-e);j.g.updateMatrix()});fR.rotation.z=-ang(j7)*RAD;fR.updateMatrix();turnP()};
 const place=()=>{
   J.forEach(j=>{j.g.position.copy(j.pos).addScaledVector(j.gap,e);j.g.rotation[j.axis]=ang(j)*RAD*(j===j7?1:1-e);j.knob.position.copy(onDial(j,ang(j),j.dial[0]))});
-  fR.rotation.z=-ang(j7)*RAD;half.rotation.y=ang(j1)*RAD/2;
+  fR.rotation.z=-ang(j7)*RAD;turnP();half.rotation.y=ang(j1)*RAD/2;
   parts.forEach(p=>{if(!p.fixed)p.o.position.copy(p.off).multiplyScalar(e).add(p.pull)})};
 const pose=()=>{place();const on=e<.02;J.forEach(j=>j.ui.visible=on&&showing.Dials&&!(iso&&sel));dims.forEach(d=>d.l.visible=on&&showing.Sizes);relay=dirty=true};
-// pull of both springs together, as a turning force on the shoulder in kg·cm
-const SPRING={start:1.2,k:.0183,rest:25}, springQ=()=>{const a=ang(j2)*RAD,L=Math.sqrt(PEG*PEG+HOOK*HOOK-2*PEG*HOOK*Math.cos(a));return-(SPRING.start+SPRING.k*(L-SPRING.rest))*PEG*HOOK*Math.sin(a)/L/10};
+// pull of the four springs together, as a turning force on the shoulder in kg·cm
+const SPRING={start:2.4,k:.0366,rest:25}, springQ=()=>{const a=ang(j2)*RAD,L=Math.sqrt(PEG*PEG+HOOK*HOOK-2*PEG*HOOK*Math.cos(a));return-(SPRING.start+SPRING.k*(L-SPRING.rest))*PEG*HOOK*Math.sin(a)/L/10};
 // ---------- gravity: weights come from the parts, turning forces from where they sit ----------
 const G=(()=>{const L=new Map(), get=g=>L.get(g)??L.set(g,{g,m:0,c:V(0,0,0),w:V(0,0,0)}).get(g);
   parts.forEach(p=>{if(p.fixed||p.section===S6)return;const l=get(p.o.parent);l.c.multiplyScalar(l.m).addScaledVector(p.com,p.m);l.m+=p.m;l.c.divideScalar(l.m)});
   const links=[...L.values()], up=new Map(links.map(l=>{const s=new Set();for(let g=l.g;g&&g!==root;g=g.parent)s.add(g);return[l,s]}));
   const load={m:0,g:j6.g,c:V(0,84,10),w:V(0,0,0)}; up.set(load,up.get(L.get(j6.g)));
-  J.forEach((j,i)=>{j.i=i;j.stall=[9.4,58,58,18,18,1.8,18][i];j.free=[[j.min,j.max],[4,176],[6,236],[j.min,j.max],[14,166],[j.min,j.max],[j.min,j.max]][i];j.x=j.v;j.w=0;j.q=0;j.dq=0});
+  J.forEach((j,i)=>{j.i=i;j.stall=[9.4,90,58,18,18,1.8,18][i];j.free=[[j.min,j.max],[4,176],[6,236],[j.min,j.max],[14,166],[j.min,j.max],[j.min,j.max]][i];j.x=j.v;j.w=0;j.q=0;j.dq=0});
   return{links,up,load,on:true,power:true}})();
 const phys=()=>G.on&&e<.02;
 const o1=V(0,0,0), a1=V(0,0,0);
@@ -776,6 +799,7 @@ const pxmm=()=>96/25.4*cal, scaleNow=()=>$('stage').clientHeight/(2*cam.position
 const zoomTo=s=>{const d=$('stage').clientHeight/(2*s*pxmm()*Math.tan(cam.fov/2*RAD));cam.position.sub(orbit.target).setLength(d).add(orbit.target);dirty=true};
 const setLife=on=>{if(on===life&&!on)return;const dir=cam.position.clone().sub(orbit.target);life=on;cam.fov=on?9:32;cam.updateProjectionMatrix();$('life').setAttribute('aria-pressed',on);$('cal').hidden=!on;
   if(on){goal=null;if(e)setE(0);orbit.target.set(0,190,0);cam.position.copy(dir.add(orbit.target));zoomTo(1);say('Life size. Drag with two fingers or the right mouse button to move around.')}else{const v=view(e);cam.position.copy(dir.setLength(v.d).add(orbit.target))}dirty=true};
+parts.forEach(p=>{if(['Elbow fork','Wrist fork'].includes(p.name))p.red=1});
 let iso=false;                                                  // highlight mode: only the clicked part and its own wires stay solid
 let group=null;const litSet=()=>{if(group){const s=new Set();group.forEach(p=>Object.values(p.ms).forEach(m=>s.add(m)));return s}if(!iso||!sel)return null;const s=new Set(Object.values(sel.ms));cables.forEach(c=>(c.touch||[]).forEach(([p,k])=>{if(p===sel)Object.entries(c.ms).forEach(([n,m])=>{if(k==null||+n===k)s.add(m)})}));return s};
 const cBlue=new T.Color(0x4ba3f2).convertSRGBToLinear(), cWhite=new T.Color(0xffffff);
@@ -786,7 +810,7 @@ const paint=()=>{const line=style==='hlr', wire=style==='wire', pale=backdrop===
     p.btn?.setAttribute('aria-pressed',on);p.o.traverse(x=>{if(x.isMesh)x.renderOrder=(x.material.map?1:0)+(x.material.userData.on?5:0)})});J.forEach(j=>j.ui.visible=e<.02&&showing.Dials&&!lit);$('stat').textContent=sel?sel.name+(sel.size?'  |  '+sel.size:''):'Grievous';dirty=true};
 let over=null;const hoverP=p=>{if(p===over)return;const a=over;over=p;[a,p].forEach(q=>{if(!q?.edge)return;q.edge.visible=style!=='shade'||q===over;q.edge.color.setHex(q===over?0xf07800:q===sel?0x0b4f93:q.ec)});dirty=true};
 const card=()=>{const p=sel;$('info').hidden=!p;if(!p)return;$('iname').textContent=p.name;$('iwhat').textContent=p.what;$('idl').textContent='';
-  const row=(a,b)=>{el('dt',a,$('idl'));el('dd',b,$('idl'))};row('Type',KIND[p.kind][0]);if(p.size)row('Size',p.size);Object.entries(p.facts||{}).forEach(r=>row(...r));
+  const row=(a,b)=>{el('dt',a,$('idl'));el('dd',b,$('idl'))};row('Type',KIND[p.kind][0]);if(p.size)row('Size',p.size);Object.entries(p.facts||{}).forEach(r=>row(...r));if(p.kind==='print'){row('Print with',SOLID.has(p.name)?'6 walls, 100% infill (solid)':p.name==='Shoulder tower'?'6 walls, 40% infill':'4 walls, 40% infill');row('Weight',`about ${Math.max(1,Math.round(p.m))} g in PETG`);row('CAD file','number '+FILENO[p.name])}
   if(p.wires&&e<.02){lay();const L=Math.ceil(Math.max(...p.wires.map(w=>w.len))/10)*10;if(p.lead){row('Signal pin',`${p.pin}, ${p.color} jumper`);row('Route here',`about ${L} mm`);row('Motor lead',`about ${p.lead} mm`+(p.ext?`, so it needs ${p.ext>1?p.ext+' extensions':'an extension'} of 30 cm at full stretch`:''))}}};
 const pick=p=>{if(p&&group)lightUp(null);sel=p;card();paint();$('ctx').hidden=true;if(p?.fold){p.fold.set(true);if(!$('p2').hidden)p.row.scrollIntoView({block:'nearest'})}sync()};
 
@@ -854,6 +878,7 @@ const C={ // id: [caption, icon, what it does (hover text), run, is it on?, can 
  clear:['Clear Selection','clear','Select nothing',()=>pick(null),null,()=>sel],
  study:['Motion Study','play','Play the arm through all its poses',()=>{sheet(true);playing?stop():play()},()=>playing],
  bom:['Parts List','bom','Everything to buy or print, with prices',()=>sheet($('bom').hidden?'bom':false),()=>!$('bom').hidden],
+ pad:['Controller','pad','Move the arm with a game controller',()=>{PAD.ask=PAD.on?false:!PAD.ask;if(PAD.on)PAD.shown=!PAD.shown;padUI();sync()},()=>!!$('pad')&&!$('pad').hidden&&(!PAD.on||PAD.shown)],
  help:['Mouse and Keys','help','How to move around',()=>openFly(2),()=>!$('fly').hidden&&!$('f2').hidden]};
 const STYLES={edges:'Shaded With Edges',shade:'Shaded',hlr:'Hidden Lines Removed',wire:'Wireframe'};
 Object.entries(STYLES).forEach(([k,t])=>C['st_'+k]=[t,k,t,()=>{style=k;paint();sync()},()=>style===k]);
@@ -864,13 +889,14 @@ Object.keys(POSES).forEach(n=>C['p_'+n]=[n,POSEI[n],'Move the arm to this pose',
 I.moon=`<path d="M19.5 14.5A8.2 8.2 0 0 1 9.5 4.5a8.2 8.2 0 1 0 10 10Z" fill="${kY}" stroke="${kK}"/>`;I.sun=`<circle cx="12" cy="12" r="4.6" fill="${kY}" stroke="${kK}"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M5 5l1.8 1.8M17.2 17.2L19 19M5 19l1.8-1.8M17.2 6.8L19 5" stroke="${kK}" stroke-width="1.7"/>`;
 let night=false;const setNight=(v,save)=>{night=v;document.documentElement.classList.toggle('night',v);$('mode').innerHTML=svg(I[v?'sun':'moon']);el('span',v?'Light mode':'Dark mode',$('mode'));if(save)try{localStorage.setItem('arm-mode',v?'dark':'light')}catch{}backdrop=v?'dark':'light';theme();paint();sync()};
 C.night=['Dark Mode','moon','Switch the whole page between dark and light',()=>setNight(!night,true),()=>night];$('mode').onclick=()=>setNight(!night,true);
+I.pad=`<path d="M7 7h10a5 5 0 0 1 4.6 4.2l1 5.3a2.6 2.6 0 0 1-4.6 2L15.600 16H8.400L6 18.500a2.600 2.600 0 0 1-4.600-2l1-5.300A5 5 0 0 1 7 7Z" fill="${kW}" stroke="${kK}"/><path d="M7 9.600v3.800M5.100 11.500h3.800" stroke="${kK}" stroke-width="1.600"/><circle cx="15.200" cy="12.600" r="1.100" fill="${kK}"/><circle cx="17.800" cy="10.600" r="1.300" fill="${kY}" stroke="${kK}"/>`;
 I.bom=`<path d="M4 3h16v18H4z" fill="${kW}" stroke="${kK}"/><path d="M4 3h16v4H4z" fill="${kY}" stroke="${kK}"/><path d="M4 11.5h16M4 16h16M9.5 7v14" stroke="${kK}"/>`;
 const TOG={Names:'Part names',Sizes:'Sizes in mm',Ruler:'Height ruler',Dials:'Joint dials',Cables:'Cables',Grid:'Bench grid'};
 Object.keys(TOG).forEach(k=>C['t_'+k]=[TOG[k],k==='Sizes'?'measure':k==='Names'?'names':k==='Cables'?'wireI':k==='Dials'?'joints':k==='Ruler'?`<path d="M8 2h8v20H8z" fill="${kY}" stroke="${kK}"/><path d="M8 6h4M8 10h3M8 14h4M8 18h3" stroke="${kK}"/>`:'plane','Show or hide: '+TOG[k].toLowerCase(),chk(k)[1],chk(k)[0]]);
 const button=(par,id,cap=true)=>{const [t,i,tip,run,on,can]=C[id],b=btnIn(par,i,cap?t:null,run);b.title=cap?tip:`${t}: ${tip}`;if(!cap)b.setAttribute('aria-label',t);if(on||can)watch.push([b,on,can]);return b};
 // ribbon
 const vs=Object.keys(LOOKS).map(n=>'v_'+n), cs=Object.keys(PRINT).map(n=>'col_'+n), ps=Object.keys(POSES).map(n=>'p_'+n), ss=Object.keys(STYLES).map(n=>'st_'+n), ts=Object.keys(TOG).map(n=>'t_'+n);
-const RIB={Assembly:['explode','SLIDER','iso','hide','show','|','joints','reset','|','section','measure','names','|','bom','study'],Motion:['study','|',...ps,'|','joints'],Evaluate:['measure','mass','section','life','|',...ss],Appearance:[...cs,'|','night','s_light','s_dark'],View:[...vs,'|','fit','sel','prev']};
+const RIB={Assembly:['explode','SLIDER','iso','hide','show','|','joints','reset','|','section','measure','names','|','bom','study'],Motion:['study','|',...ps,'|','joints','pad'],Evaluate:['measure','mass','section','life','|',...ss],Appearance:[...cs,'|','night','s_light','s_dark'],View:[...vs,'|','fit','sel','prev']};
 Object.entries(RIB).forEach(([n,ids],i)=>{const d=el('div',null,$('ribs'));d.className='rib';d.hidden=i>0;d.id='rib'+i;d.setAttribute('role','tabpanel');d.setAttribute('aria-label',n);const t=el('button',n,$('rtabs'));t.setAttribute('role','tab');t.setAttribute('aria-controls',d.id);t.setAttribute('aria-selected',i===0);
   t.onclick=()=>{[...$('ribs').children].forEach(x=>x.hidden=x!==d);[...$('rtabs').children].forEach(x=>x.setAttribute('aria-selected',x===t))};
   ids.forEach(id=>{if(id==='|')el('hr',null,d);else if(id==='SLIDER'){const l=el('label','How far apart',d),r=el('input',null,l);Object.assign(r,{type:'range',id:'ex',min:0,max:100,value:0})}else button(d,id)})});
@@ -879,7 +905,7 @@ let open=null;const shutMenu=()=>{open?.m.remove();open?.b.setAttribute('aria-ex
 const drop1=(b,ids)=>{b.classList.add('dd');b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded',false);b.onclick=ev=>{ev.stopPropagation();const was=open?.b===b;shutMenu();if(was)return;const m=el('div',null,document.body);m.className='menu';
   ids.forEach(id=>{const [t,i,tip,run,on,can]=C[id],x=btnIn(m,i,t,()=>{shutMenu();run()});if(on)x.setAttribute('aria-pressed',!!on());if(can)x.disabled=!can()});const r=b.getBoundingClientRect();m.style.top=r.bottom+2+'px';m.style.left=Math.max(4,Math.min(r.left,innerWidth-m.offsetWidth-6))+'px';b.setAttribute('aria-expanded',true);open={b,m};m.querySelector('button').focus({preventScroll:true})}};
 addEventListener('pointerdown',ev=>{if(open&&!open.m.contains(ev.target)&&!open.b.contains(ev.target))shutMenu()},true);addEventListener('keydown',ev=>{if(ev.key==='Escape'){const b=open?.b;shutMenu();b?.focus()}});
-Object.entries({File:['reset'],Edit:['clear','hide','show'],View:['fit','sel','prev',...ss,...ts,'night'],Insert:['explode','section','study'],Tools:['bom','joints','measure','mass','iso','life'],Help:['help']}).forEach(([n,ids])=>drop1(el('button',n,$('menus')),ids));
+Object.entries({File:['reset'],Edit:['clear','hide','show'],View:['fit','sel','prev',...ss,...ts,'night'],Insert:['explode','section','study'],Tools:['bom','joints','pad','measure','mass','iso','life'],Help:['help']}).forEach(([n,ids])=>drop1(el('button',n,$('menus')),ids));
 ['fit','sel','prev','section'].forEach(id=>button($('hud'),id,false));
 [['v_Trimetric','View Orientation',vs],['st_edges','Display Style',ss],['show','Hide or Show Items',ts],['ball','Edit Appearance',cs],['light','Apply Scene',['s_light','s_dark']]].forEach(([i,t,ids])=>{const b=btnIn($('hud'),C[i]?.[1]??i,null);b.title=t;b.setAttribute('aria-label',t);drop1(b,ids)});
 // right strip
@@ -942,23 +968,23 @@ const BOM=[ // part, where it goes, quantity, price each, which parts of the mod
  ['MG996R servo, 180°','Base',1,359,buys('MG996R'),'Robu','https://robu.in/product/towerpro-mg996r-digital-high-torque-servo-motor/','Check that it is the 180° version'],
  ['MG90S servo, 180°','Wrist spin',1,159,buys('MG90S'),'Robocraze','https://robocraze.com/products/mg90s-servo-motor'],
  ['Servo extension lead, 30 cm','Every motor cable except the base',9,55,p=>p.ext>0,'Robocraze','https://robocraze.com/products/30-cm-servo-extensions-male-to-female-wire-for-rc-projects'],
- ['6203 bearing','Base and shoulder',2,60,buys('6203'),'Industrybuying','https://www.industrybuying.com/lp/6203-bearing'],
- ['6002 bearing','Hand',1,124,buys('6002'),'Moglix','https://www.moglix.com/nbc-6002zz-deep-groove-ball-bearing-15x32x9-mm/mp/msn2vl8p04wff3'],
+ ['6203 bearing','Base (1) and shoulder (2)',3,60,buys('6203'),'Industrybuying','https://www.industrybuying.com/lp/6203-bearing'],
+ ['6002 bearing','Hand (1) and small shoulder gear (1)',2,124,buys('6002'),'Moglix','https://www.moglix.com/nbc-6002zz-deep-groove-ball-bearing-15x32x9-mm/mp/msn2vl8p04wff3'],
  ['608 bearing','Elbow and wrist',2,22,buys('608'),'ElectronicsComp','https://www.electronicscomp.com/radial-ball-bearing-608zz-for-3d-printer-robot'],
- ['Pull spring, 25 mm long, 5 mm wide','Shoulder',2,50,nm('Balance springs'),'','','Price is an estimate'],
+ ['Pull spring, 25 mm long, 5 mm wide','Shoulder',4,50,nm('Balance springs'),'','','Price is an estimate'],
  ['12 V 5 A adapter, closed case, 5.5 mm plug','Beside the arm',1,429,nm('Power adapter (12 V, 5 A)','Adapter lead','Mains plug','Mains lead'),'Robocraze','https://robocraze.com/products/kento-g-12v-power-adapter-5a-60w-with-5-5mm-dc-plug-standard-ac-to-dc-power-supply'],
  ['Voltage converter, 300 W 20 A','Between the tray and the adapter',1,458,nm('Voltage converter (12 V to 6 V)','Wires from the jack to the converter','Power wires from the converter'),'QuartzComponents','https://quartzcomponents.com/products/300w-20a-dc-dc-buck-converter-step-down-module','Set it to 6.0 V before you connect a motor'],
  ['Breadboard, 400 points','Under the ESP32',2,39,p=>p.name.startsWith('Breadboard'),'Robocraze','https://robocraze.com/products/half-breadboard'],
  ['Power jack, two terminal strips, fork terminals, 1000 µF 10 V capacitor','Electronics tray','1 set',120,nm('Power jack','6 V terminal strip','Ground terminal strip','Capacitor','Capacitor wires'),'','','Price is an estimate'],
  ['G-clamp, 50 mm (2 inch)','Base, on the edge of a table',2,125,nm('Table clamps'),'Moglix','https://www.moglix.com/jon-bhandari-2-inch-50mm-cast-iron-red-c-clamp-pack-of-2/mp/msnekpq8nyey52','Sold as a pair for ₹250. Any 50 mm clamp works'],
  ['Metal motor disc, 25 teeth, 20 mm','Base, forearm, wrist tilt and gripper',4,41,p=>/disc$/.test(p.name)&&!/^(Shoulder|Elbow)/.test(p.name),'Evelta','https://evelta.com/25t-round-servo-disc-horn-20-mm-for-robot-car-robotic-arm-and-rc-boat/','Skip any that come in the box with a motor'],
- ['Metal motor disc, 18 teeth, 30 mm','Shoulder and elbow',2,500,nm('Shoulder motor disc','Elbow motor disc'),'','','Price is an estimate. Look in the motor\'s box first, because the shop lists an 18-tooth arm with it. It needs eight holes on a 24 mm circle'],
+ ['Metal motor disc, 18 teeth, 30 mm','Shoulder and elbow',2,500,nm('Shoulder motor disc','Elbow motor disc'),'','','Price is an estimate. Look in the motor\'s box first, because the shop lists an 18-tooth arm with it. It needs eight holes on a 24 mm circle. Most have M3 holes. Some are made with M2.5 holes, and those need the M2.5 screws that come with them'],
  ['INA219 current sensor','Base, forearm, wrist and gripper motors',5,86,p=>/current sensor/.test(p.name)&&!/^(Shoulder|Elbow)/.test(p.name),'QuartzComponents','https://quartzcomponents.com/products/cjmcu-219-ina219-i2c-interface-no-drift-bi-directional-current-power-monitoring-sensor-module'],
  ['ACS712 current sensor, 20 A','Shoulder and elbow motors',2,81,p=>/^(Shoulder|Elbow) current sensor/.test(p.name),'Robocraze','https://robocraze.com/products/20a-acs712-current-sensor','Take the 20 A version. It puts out 0.1 V for every amp'],
  ['Jumper wires, female to male, 20 cm','Sensor boards, and power for the five smaller motors','1 set',49,p=>/current sensor wires|Sensor rail/.test(p.name)||p.trunk&&!/^(Shoulder|Elbow)/.test(p.name),'Robocraze','https://robocraze.com/products/f2m-jumper-wires-20cm-40pcs','A pack of 40. The arm uses 36'],
  ['Jumper wires, male to male, 20 cm','ESP32 to the motor plugs, and ground','1 set',55,p=>p.trunk||/^(ESP32 ground wire|Sensor rail wires)$/.test(p.name),'Robocraze','https://robocraze.com/products/m2m-jumper-wires-20cm-40pcs','A pack of 40. The arm uses 15'],
  ['Thick wire, 18 AWG (0.75 mm²), 1 m red and 1 m black','Shoulder and elbow motors, converter',2,38,p=>/^(Shoulder|Elbow) (motor cable|current sensor wires)|converter$/.test(p.name)&&p.section==='Cables','Zbotic','https://zbotic.in/product/18awg-extrasoft-silicone-wire-color-red/','Jumper wires would get hot here. 1.5 mm² house wire also works'],
- ['Screws, M2 to M4','Everywhere','1 set',200,p=>p.kind==='hard'&&/screw|bolt|peg/i.test(p.name),'','','Price is an estimate. M2: 4 of 6 mm, 10 of 8 mm. M3: 4 of 6 mm, 16 of 8 mm, 24 of 10 mm, 11 of 12 mm, 11 of 16 mm, 8 of 25 mm, 2 nuts. M4: 8 of 12 mm. M5: 1 button head of 25 mm, 1 nut, 1 washer 25 mm wide'],
+ ['Screws, M2 to M4','Everywhere','1 set',240,p=>p.kind==='hard'&&/screw|bolt|peg|hook/i.test(p.name),'','','Price is an estimate. M2: 4 of 6 mm, 10 of 8 mm. M3: 4 of 6 mm, 8 of 8 mm, 16 of 10 mm, 25 of 12 mm, 9 of 16 mm, 10 of 20 mm, 11 of 25 mm, 2 nuts. M4: 4 of 12 mm, 4 of 20 mm. M5: 1 button head of 25 mm, 1 nut, 1 washer 25 mm wide'],
  [`Plastic filament, 1 kg reel (the parts need about ${PRINTG} g)`,`${prints.length} printed parts`,2,969,p=>p.kind==='print','Robocraze','https://robocraze.com/products/1-75mm-blue-pla-filament-1kg','Only if you can use a printer. The second reel also covers supports and failed prints. A print shop charges by the gram'],
  ['ESP32 board and USB cable','Electronics tray',1,0,nm('ESP32 board','USB-C plug','USB cable to your laptop'),'','','Not in the total. A 30-pin ESP32 DevKit']];
 const inr=n=>n.toLocaleString('en-IN');let bomSum=0;
@@ -997,7 +1023,7 @@ const drive=dt=>{const k=c=>keys.has(c)?1:0;
     const s=new T.Spherical().setFromVector3(off);s.theta+=(k('ArrowLeft')-k('ArrowRight'))*1.6*dt;s.phi=Math.min(PI-.02,Math.max(.02,s.phi+(k('ArrowDown')-k('ArrowUp'))*1.6*dt));orbit.target.add(m);cam.position.setFromSpherical(s).add(orbit.target);dirty=true}
   if(fly){fly.t=Math.min(1,(performance.now()-fly.t0)/450);const u=fly.t*fly.t*(3-2*fly.t),la=fly.a.length(),lc=fly.c.length(),d=fly.a.clone().divideScalar(la).lerp(fly.c.clone().divideScalar(lc),u);if(d.lengthSq()<1e-4)d.y=1;orbit.target.lerpVectors(fly.b,fly.d,u);cam.position.copy(d.normalize().multiplyScalar(la+(lc-la)*u)).add(orbit.target);if(fly.t===1)fly=null;dirty=true}
   if(follow&&!ride&&e<.02){grip(o1);if(lastG.lengthSq()){const d=o1.clone().sub(lastG);if(d.lengthSq()>1e-6){orbit.target.add(d);cam.position.add(d);dirty=true}}lastG.copy(o1)}else lastG.set(0,0,0);
-  if(ride){j6.g.localToWorld(cam.position.set(0,-6,78));cam.up.set(0,0,1).transformDirection(j6.g.matrixWorld);cam.lookAt(j6.g.localToWorld(a1.set(0,120,0)))}
+  if(ride){j6.g.localToWorld(cam.position.set(0,-6,78));cam.up.set(0,0,1).transformDirection(j6.g.matrixWorld);cam.lookAt(j6.g.localToWorld(a1.set(0,120,0)));if(PAD.lx||PAD.ly){cam.rotateY(-PAD.lx);cam.rotateX(-PAD.ly)}}
   cam.near=Math.max(.8,Math.min(10,cam.position.distanceTo(orbit.target)*.03));cam.updateProjectionMatrix()};
 
 // ---------- mouse and touch: dials first, then parts, then the view ----------
@@ -1024,6 +1050,72 @@ const drop=ev=>{if(tapped&&down&&ev.type==='pointerup'&&Math.hypot(ev.clientX-do
 canvas.addEventListener('pointerup',drop);canvas.addEventListener('pointercancel',drop);
 orbit.addEventListener('change',()=>dirty=true);orbit.addEventListener('start',()=>{keep();if(vname)nameView('');sync()});
 addEventListener('keydown',ev=>{if(ev.code==='KeyF'&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!ev.target.matches?.('input[type=search]'))goFit()});
+
+// ---------- game controller: right stick moves the claw and the arm follows, left stick moves the camera, X works the claw ----------
+const PAD={on:false,ps:false,was:[],view:0,ox:0,oy:0,z:1,lx:0,ly:0,shown:true};
+const heading=()=>PI/2+ang(j1)*RAD;                             // the way the arm points, as an angle around the vertical
+// the five views: what to look at, from which side, how high (0 is straight above) and how far away
+const POV=[['Free view'],['Claw camera'],
+  ['Behind the arm',v=>v.set(0,240,0).add(V(Math.sin(heading())*130,0,Math.cos(heading())*130)),()=>heading()+PI,1.05,1150],
+  ['Above the claw',v=>grip(v),()=>heading()+PI,.12,760],
+  ['Beside the claw',v=>grip(v),()=>heading()-PI/2,1.42,620]];
+const setPov=n=>{if(typeof keep==='function')keep();setLife(false);if(e)goal=0;PAD.view=n=(n+5)%5;PAD.ox=PAD.oy=PAD.lx=PAD.ly=0;PAD.z=1;fly=null;if(n===1){ride=true;orbit.enabled=false}else if(ride)unride();if(typeof nameView==='function')nameView(n?POV[n][0]:'');dirty=true;padUI()};
+// Work out how far each joint must turn to move the claw by step (mm). It keeps the claw at the same tilt when it can.
+const reach=step=>{
+  const Q=[j1,j2,j3,j5], p=V(0,0,0), n=V(0,0,1), W=30, D=20;asked=true;swing();J.forEach(j=>j.g.updateWorldMatrix(false,false));asked=false;
+  j6.g.localToWorld(p.set(0,84,10));n.transformDirection(j2.g.matrixWorld);
+  const cols=Q.map(j=>{const a=V(0,0,0),o=V(0,0,0).setFromMatrixPosition(j.g.matrixWorld);a[j.axis]=1;a.transformDirection(j.g.matrixWorld);const c=V(0,0,0).crossVectors(a,p.clone().sub(o));return[c.x,c.y,c.z,a.dot(n)*W]});
+  const want=[step.x,step.y,step.z,0];let use=[0,1,2,3],out=[0,0,0,0];
+  for(let go=0;go<4&&use.length;go++){                          // solve the small set of equations; a joint at its limit is left out and the rest try again
+    const m=use.map((i,r)=>[...use.map((k,c)=>cols[i].reduce((s,x,q)=>s+x*cols[k][q],0)+(r===c?D*D:0)),cols[i].reduce((s,x,q)=>s+x*want[q],0)]),N=use.length;
+    for(let i=0;i<N;i++)for(let r=0;r<N;r++)if(r!==i){const f=m[r][i]/m[i][i];for(let c=i;c<=N;c++)m[r][c]-=f*m[i][c]}
+    out=[0,0,0,0];use.forEach((k,i)=>out[k]=m[i][N]/m[i][i]/RAD);
+    const stuck=use.filter(k=>{const v=Q[k].v+out[k];return v>Q[k].max||v<Q[k].min});if(!stuck.length)break;use=use.filter(k=>!stuck.includes(k));if(!use.length)out=[0,0,0,0]}
+  return[Q,out]};
+const moveClaw=(vel,dt)=>{const a=low();
+  for(const lift of[0,.6]){const s=vel.clone().multiplyScalar(dt);if(lift){s.y=Math.hypot(s.x,s.z)*lift;if(s.y<.01)break}
+    const [Q,d]=reach(s),was=Q.map(j=>j.v),k=Math.min(1,110*dt/Math.max(1e-6,...d.map(Math.abs)));Q.forEach((j,i)=>j.v=Math.min(j.max,Math.max(j.min,j.v+d[i]*k)));
+    const b=low();if(b>=2||b>=a){if(d.every(x=>Math.abs(x)*k<.02*dt*60)&&vel.length()>60)say("That's as far as the arm can reach");return true}
+    Q.forEach((j,i)=>j.v=was[i])}
+  say('Stopped: it would hit something there');return false};
+const thumb=(x,y)=>{const m=Math.min(1,Math.hypot(x,y));if(m<.15)return[0,0];const k=((m-.15)/.85)**1.6/Math.hypot(x,y);return[x*k,y*k]};
+const padRead=()=>{let l=[];try{l=[...(navigator.getGamepads?.()??[])].filter(g=>g?.connected)}catch{PAD.blocked=true}return l.find(g=>g.mapping==='standard')??l[0]};
+const padTick=dt=>{const g=padRead();
+  if(!g){if(PAD.on){PAD.on=false;PAD.was=[];say('Controller disconnected');padUI()}return}
+  if(!PAD.on){PAD.on=true;PAD.ps=/054c|sony|dual(sense|shock)|playstation/i.test(g.id);PAD.was=g.buttons.map(b=>b.pressed);say('Controller connected');padUI()}
+  const on=i=>g.buttons[i]?.pressed??false, hit=i=>on(i)&&!PAD.was[i], much=i=>{const v=g.buttons[i]?.value??0;return v<.06?0:v}, X=PAD.ps?0:2, NEAR=PAD.ps?2:0;
+  const [lx,ly]=thumb(g.axes[0]??0,g.axes[1]??0), [rx,ry]=thumb(g.axes[2]??0,g.axes[3]??0), up=much(7)-much(6);
+  // the mouse, the keys and the view buttons can also change the view
+  if(ride){if(PAD.view!==1){PAD.view=1;PAD.lx=PAD.ly=0;padUI()}}else if(PAD.view===1||(PAD.view>1&&(fly||keys.size))){PAD.view=0;padUI()}
+  if(hit(5)||hit(10))setPov(PAD.view+1);if(hit(4))setPov(PAD.view+4);if(hit(8)){PAD.shown=!PAD.shown;padUI()}
+  if(hit(9)){stop();if(e>0)goal=0;J.forEach(j=>j.to=j.start)}
+  if(hit(X)){stop();const shut=j7.to!=null?j7.to>90:j7.v>90;j7.to=shut?60:120;say(shut?'Claw closing':'Claw opening')}
+  PAD.was=g.buttons.map(b=>b.pressed);
+  // arm
+  const spin=(on(15)?1:0)-(on(14)?1:0), tilt=(on(12)?1:0)-(on(13)?1:0);
+  if(rx||ry||up||spin||tilt){stop();if(e>0)goal=0;[j1,j2,j3,j4,j5,j6].forEach(j=>j.to=null);
+    if(e<.02&&goal==null){const v=V(0,0,0),SP=170,h=heading();
+      if(rx||ry||up){let f=V(Math.sin(h),0,Math.cos(h));if(!ride){cam.updateMatrixWorld();const c=cam.getWorldDirection(V(0,0,0));f=Math.hypot(c.x,c.z)>.35?c:V(0,1,0).transformDirection(cam.matrixWorld);f.y=0;f.normalize()}
+        const r=V(-f.z,0,f.x);v.addScaledVector(r,rx*SP);if(PAD.view===4){v.y=-ry*SP;v.addScaledVector(f,up*SP)}else{v.addScaledVector(f,-ry*SP);v.y=up*SP}moveClaw(v,dt)}
+      const turn=(j,d)=>{if(!d)return;const was=j.v,a=low();j.v=Math.min(j.max,Math.max(j.min,j.v+d*70*dt));const b=low();if(b<2&&b<a){j.v=was;say('Stopped: it would hit something there')}};
+      turn(j6,spin);turn(j5,tilt);J.forEach(label);if(!phys())J.forEach(k=>k.x=k.v);pose();report();if(sel?.wires)card()}}
+  // camera
+  const zoom=1+((on(1)?1:0)-(on(NEAR)?1:0))*1.1*dt;
+  if(PAD.view===1){const k=1-Math.exp(-dt*9);PAD.lx+=(lx*.9-PAD.lx)*k;PAD.ly+=(ly*.7-PAD.ly)*k;if(Math.abs(lx)+Math.abs(ly)+Math.abs(PAD.lx)+Math.abs(PAD.ly)>1e-3)dirty=true;return}
+  if(PAD.view===0){if(!(lx||ly||zoom!==1))return;fly=null;const s=new T.Spherical().setFromVector3(cam.position.clone().sub(orbit.target));s.theta+=lx*2.2*dt;s.phi=Math.min(PI-.02,Math.max(.02,s.phi-ly*1.7*dt));s.radius=Math.min(orbit.maxDistance,Math.max(orbit.minDistance,s.radius*zoom));cam.position.setFromSpherical(s).add(orbit.target);dirty=true;return}
+  const [,at,th,ph,d]=POV[PAD.view];PAD.ox+=lx*2.2*dt;PAD.oy=Math.min(3.1-ph,Math.max(.03-ph,PAD.oy-ly*1.7*dt));PAD.z=Math.min(3,Math.max(.35,PAD.z*zoom));
+  const goal2=at(V(0,0,0)),pos=V(0,0,0).setFromSphericalCoords(d*PAD.z*Math.max(1,1.15/cam.aspect),ph+PAD.oy,th()+PAD.ox).add(goal2),k=still?1:1-Math.exp(-dt*7);
+  if(cam.position.distanceToSquared(pos)+orbit.target.distanceToSquared(goal2)>.02){
+    // swing round the target rather than cutting through the arm
+    const now=new T.Spherical().setFromVector3(cam.position.clone().sub(orbit.target)),to=new T.Spherical().setFromVector3(pos.clone().sub(goal2));let q=to.theta-now.theta;q-=Math.round(q/(2*PI))*2*PI;
+    orbit.target.lerp(goal2,k);now.set(now.radius+(to.radius-now.radius)*k,now.phi+(to.phi-now.phi)*k,now.theta+q*k);cam.position.setFromSpherical(now).add(orbit.target);dirty=true}};
+// the small guide in the corner of the 3D view
+const padBox=el('div',null,$('stage'));padBox.id='pad';padBox.hidden=true;
+const padUI=()=>{padBox.hidden=!(PAD.on||PAD.ask);if(padBox.hidden)return;padBox.textContent='';const ps=PAD.ps,top=el('div',null,padBox);top.className='top';el('b',PAD.on?POV[PAD.view][0]:'Controller',top);
+  const dots=el('span',null,top);dots.className='dots';if(PAD.on)POV.forEach((v,i)=>{const b=el('button',null,dots);b.type='button';b.title=v[0];b.setAttribute('aria-label',v[0]);b.setAttribute('aria-pressed',i===PAD.view);b.onclick=()=>setPov(i)});
+  if(!PAD.on)el('p',PAD.blocked?"This browser doesn't support game controllers. Try Chrome or Edge.":'Connect a controller by USB or Bluetooth, click on this page, then press any button on it.',padBox);
+  if(PAD.shown||!PAD.on){const t=el('dl',null,padBox),side=PAD.view===4;[['Right stick',side?'Move the claw up, down and along':'Move the claw'],[ps?'L2 R2':'LT RT',side?'Claw nearer, further':'Claw down, up'],[ps?'✕':'X','Open or close the claw'],['D-pad','Tilt and spin the claw'],['Left stick',PAD.view===1?'Look around':'Move the camera'],[ps?'L1 R1':'LB RB','Change view'],[ps?'□ ○':'A B','Zoom in, out'],[ps?'Options':'Menu','Start position'],[ps?'Create':'View','Hide this list']].forEach(([k,w])=>{el('kbd',k,el('dt',null,t));el('dd',w,t)})}};
+$('stage').append(el('style',`#pad{position:absolute;left:10px;top:46px;z-index:4;width:250px;max-width:calc(100% - 20px);padding:9px 11px;border-radius:6px;background:rgba(24,25,27,.86);color:#fff;font-size:12.5px;line-height:1.35}#pad[hidden]{display:none}#pad .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#pad p{margin:7px 0 0;color:#d5d7da}#pad .dots{display:flex;gap:2px}#pad .dots button{all:unset;box-sizing:border-box;width:18px;height:18px;border:5px solid transparent;border-radius:50%;background:#83878d content-box;background-clip:padding-box;cursor:pointer}#pad .dots button[aria-pressed=true]{background-color:#f2b11d;border-width:3px}#pad .dots button:focus-visible{outline:2px solid #fff}#pad dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;margin:8px 0 0;align-items:center}#pad dt,#pad dd{margin:0}#pad kbd{font:inherit;font-weight:600;background:#3a3d42;color:#fff;border:0;border-radius:3px;padding:1px 6px;white-space:nowrap}`));
 
 // ---------- draw ----------
 const size=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(life)zoomTo(1);else if(!size.done)lookAt(HOME);size.done=1;dirty=true};
@@ -1053,7 +1145,7 @@ const tick=t=>{const dt=Math.min(.05,(t-was)/1000);was=t;
   if(goal!=null){const d=goal-e,s=still?1:dt*.9;setE(Math.abs(d)<=s?goal:e+Math.sign(d)*s);if(e===goal){goal=null;card();sync()}}
   if(goal==null&&J.some(j=>j.to!=null)){J.forEach(j=>{if(j.to==null)return;const d=j.to-j.v,s=still?999:dt*70;j.v=Math.abs(d)<=s?j.to:j.v+Math.sign(d)*s;if(j.v===j.to)j.to=null;label(j)});pose();if(sel?.wires)card()}
   if(settle(dt)){place();relay=dirty=true;report()}
-  drive(dt);if(ride)dirty=dirty||cam.position.distanceToSquared(lastC)>1e-6;else orbit.update();lastC.copy(cam.position);if(dirty){dirty=false;if(relay){relay=false;lay()}ruler.visible=showing.Ruler;stand();ruler.rotation.y=Math.atan2(cam.position.x-ruler.position.x,cam.position.z-ruler.position.z);{j6.g.localToWorld(o1.set(0,84,10));high=o1.y;mark.visible=e<.02&&high<=RUL;mark.position.y=Math.max(0,high);gripAt.copy(o1)}scene.updateMatrixWorld();hang();const shown=ride?J.filter(j=>j.ui.visible):[];shown.forEach(j=>j.ui.visible=false);
+  padTick(dt);drive(dt);if(ride)dirty=dirty||cam.position.distanceToSquared(lastC)>1e-6;else orbit.update();lastC.copy(cam.position);if(dirty){dirty=false;if(relay){relay=false;lay()}ruler.visible=showing.Ruler;stand();ruler.rotation.y=Math.atan2(cam.position.x-ruler.position.x,cam.position.z-ruler.position.z);{j6.g.localToWorld(o1.set(0,84,10));high=o1.y;mark.visible=e<.02&&high<=RUL;mark.position.y=Math.max(0,high);gripAt.copy(o1)}scene.updateMatrixWorld();hang();const shown=ride?J.filter(j=>j.ui.visible):[];shown.forEach(j=>j.ui.visible=false);
     {const c=cam.matrixWorld.elements.join(),k=J.map(j=>j.x.toFixed(2)).join()+e.toFixed(4)+ruler.position.x.toFixed(1)+ruler.position.z.toFixed(1);
     if(k!==shade.k||c===shade.c||!shade.t)renderer.shadowMap.needsUpdate=true;else{clearTimeout(shade.w);shade.w=setTimeout(()=>dirty=true,160)}shade.k=k;shade.c=c;shade.t=1}
     renderer.render(scene,cam);shown.forEach(j=>j.ui.visible=true);{const n=performance.now();if(n-pace.t<400){pace.s+=n-pace.t;if(++pace.n>=12){if(pace.s/pace.n>30&&pace.q<3){pace.q++;renderer.setPixelRatio(Math.min(devicePixelRatio,[1.5,1,.8,.6][pace.q]));if(pace.q>1){const n=pace.q===2?1024:512;sun.shadow.mapSize.set(n,n);sun.shadow.map?.dispose();sun.shadow.map=null;renderer.shadowMap.needsUpdate=true}shade.t=0;size()}pace.s=pace.n=0}}pace.t=n} /* slow computer: draw a little less sharply */ tags();triad();$('xyz').textContent=`Gripper  X ${Math.round(gripAt.x)}  Y ${Math.round(high)}  Z ${Math.round(gripAt.z)} mm`;
@@ -1080,7 +1172,7 @@ if(new URLSearchParams(location.search).has('embed')){const q=new URLSearchParam
 if(location.hash==='#parts')setTimeout(()=>sheet('bom'));
 const start=d=>{(d.v||[]).forEach((v,i)=>{if(J[i]){J[i].v=J[i].x=v;label(J[i])}});pick(null);pose();size();if(d.e)setE(d.e);requestAnimationFrame(tick)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({e,v:J.map(j=>j.v)}));hot?.ready?hot.ready(start):start(hot?.data??{});
-window.arm={C,get past(){return past},seek,END,parts,J,setE,setJ,pick,cam,pose,root,cables,lay,low,onDial,G,settle,torques,limits,look:(t,d)=>{orbit.target.set(...t);cam.position.set(...d).add(orbit.target);dirty=true}};
+window.arm={C,get past(){return past},seek,END,parts,J,setE,setJ,pick,cam,pose,root,cables,lay,low,onDial,G,PAD,setPov,padUI,settle,torques,limits,look:(t,d)=>{orbit.target.set(...t);cam.position.set(...d).add(orbit.target);dirty=true}};
 };
 try{boot()}catch(err){console.error(err);$('msg').textContent="The 3D view couldn't start. Check that WebGL is switched on in this browser, then reload.";$('msg').hidden=false}
 }

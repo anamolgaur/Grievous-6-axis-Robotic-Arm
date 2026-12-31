@@ -6,7 +6,7 @@ SOLIDWORKS, Fusion, FreeCAD and most other CAD programs.
 | File | What it holds |
 | --- | --- |
 | `grievous-full-arm.step` | The whole arm: printed parts, motors, bearings, screws, springs, clamps and electronics |
-| `printed-parts/` | Each of the 28 printed parts in its own file |
+| `printed-parts/` | Each of the 29 printed parts in its own file |
 
 The full arm is grouped by what moves together, such as "3 Upper arm" and "4 Forearm". A STEP
 file can't store joints, so add a revolute mate between neighbouring groups to make it move.

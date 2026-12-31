@@ -23,11 +23,14 @@ as a design to study until the [timeline](website/data/timeline.json) says other
 | Axes | 6, plus a gripper |
 | Design load | 300 g (calculated) |
 | Reach | About 38 cm, from the centre of the base to the grip |
-| Printed parts | 28, about 800 g of plastic |
+| Printed parts | 29, about 810 g of plastic |
 | Weight | About 1.3 kg (estimate) |
 | Controller | 30-pin ESP32 DevKit, no servo driver board |
 | Power | 5 V 10 A adapter |
-| Parts cost | About ₹8,400 before printing and shipping, on 30 December 2026 |
+| Parts cost | About ₹8,700 before printing and shipping, on 30 December 2026 |
+
+**[Build manual (PDF)](website/manual.pdf)**: 30 illustrated assembly steps, plus lessons on code, power, forces, CAD and
+3D printing. It hasn't been tested on a real build yet.
 
 The full list, with quantities, prices and shops, is in [PARTS.md](PARTS.md) and in the
 simulator under **Parts List**.
@@ -101,6 +104,8 @@ Open <http://localhost:8000>. There is nothing to build or install.
 | `website/data/timeline.json` | The timeline and status line on the home page |
 | `firmware/` | Arduino code for the ESP32 |
 | `cad/` | STEP files of the whole arm and each printed part |
+| `website/manual.pdf` | The assembly and learning manual |
+| `firmware/centre_servos/` | Sends a servo to its middle before it goes into the arm |
 | `PARTS.md` | Everything the design uses, with prices |
 | `simulator/original.html` | The simulator before the website's changes |
 | `tools/sync_simulator.py` | Turns a new simulator file into the website's version |

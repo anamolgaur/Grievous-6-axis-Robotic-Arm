@@ -23,8 +23,8 @@ Shipping is extra. The arm hasn't been built yet, so this list may change.
 | Power jack, two terminal strips, fork terminals, 1000 µF 10 V capacitor | Electronics tray | 1 set | 120 | 120 |  | Price is an estimate |
 | G-clamp, 50 mm (2 inch) | Base, on the edge of a table | 2 | 125 | 250 | [Moglix](https://www.moglix.com/jon-bhandari-2-inch-50mm-cast-iron-red-c-clamp-pack-of-2/mp/msnekpq8nyey52) | Sold as a pair for ₹250. Any 50 mm clamp works |
 | Metal motor disc, 25 teeth, 20 mm | Every motor except wrist spin | 6 | 41 | 246 | [Evelta](https://evelta.com/25t-round-servo-disc-horn-20-mm-for-robot-car-robotic-arm-and-rc-boat/) | Skip any that come in the box with a motor |
-| M3 and M2 screws | Everywhere | 1 set | 150 | 150 |  | My price estimate. M3: 28 of 8 mm, 30 of 10 mm, 11 of 12 mm, 5 of 16 mm, 4 of 25 mm, 2 nuts. M2: 6 of 6 mm, 10 of 8 mm |
-| Plastic filament, about 810 g of a 1 kg reel | 29 printed parts | 1 | 969 | 969 | [Robocraze](https://robocraze.com/products/1-75mm-blue-pla-filament-1kg) | Only if you can use a printer. A print shop charges by the gram |
+| M3 and M2 screws | Everywhere | 1 set | 150 | 150 |  | My price estimate. M3: 28 of 8 mm, 32 of 10 mm, 11 of 12 mm, 5 of 16 mm, 8 of 25 mm, 2 nuts. M2: 4 of 6 mm, 10 of 8 mm |
+| Plastic filament, about 940 g of a 1 kg reel | 29 printed parts | 1 | 969 | 969 | [Robocraze](https://robocraze.com/products/1-75mm-blue-pla-filament-1kg) | Only if you can use a printer. Supports and failed prints need a second reel. A print shop charges by the gram |
 | ESP32 board and USB cable | Electronics tray | 1 |  |  |  | Not in the total. A 30-pin ESP32 DevKit |
 | Jumper wires | ESP32 to the motor plugs | 1 set |  |  |  | Not in the total |
 
@@ -32,7 +32,7 @@ Shipping is extra. The arm hasn't been built yet, so this list may change.
 
 - Test one DS3240 with a known weight first. Shops list different strengths for it.
 - MG996R motors are also sold as 360° versions, which can't hold an angle. Get the 180° one.
-- Each pull spring should start to stretch at about 0.55 kg and pull about 0.75 kg when it is 48 mm long.
+- Each pull spring should start to stretch at about 0.6 kg and pull about 0.8 kg when it is 47 mm long.
 - The power jack must fit the adapter's 5.5 × 1.7 mm plug and be rated for 10 A.
 
 The 29 printed parts are in [`cad/printed-parts`](cad/printed-parts).

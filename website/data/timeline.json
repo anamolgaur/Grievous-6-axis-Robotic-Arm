@@ -48,8 +48,14 @@
     {
       "state": "done",
       "date": "2026-12-30",
-      "title": "Build manual, and a check that it can be built",
-      "text": "Writing 30 assembly steps showed joints that couldn't be put together. The base bearing now has a locking ring, the drum has bolts, and every motor disc has screws that can be reached. No part has been printed yet."
+      "title": "A check that it can be put together",
+      "text": "Going through the assembly step by step showed joints that couldn't be put together. The base bearing now has a locking ring, the drum has bolts, and every motor disc has screws that can be reached. No part has been printed yet."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Six weak parts, found and fixed",
+      "text": "Computer stress tests showed that six printed parts could break if a motor jams or the hand gets knocked. They now have thicker walls, braces and more screws, and pass the same tests. The arm also turned out heavier than first estimated, so the balance springs were moved to keep the 300 g lift. This is still all on screen."
     },
     {
       "state": "now",

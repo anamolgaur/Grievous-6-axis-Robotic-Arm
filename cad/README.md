@@ -16,8 +16,8 @@ a single document". Leave "Orient imported models with Y Axis Up" off.
 
 ## Know before you print
 
-- No part has been test-printed. Bearing seats and motor pockets are drawn at their exact size,
-  so print a small test piece first and add clearance for your printer.
+- No part has been test-printed. Bearing seats have 0.1 mm of room all round and motor pockets are
+  drawn close to size, so print a small test piece first and add clearance for your printer.
 - Holes that a screw cuts its own thread into are 2.5 mm for M3 and 1.6 mm for M2.
 - The cables aren't included. The simulator shows where they run.
 - Bought parts are simplified. Use the maker's drawing for exact dimensions.

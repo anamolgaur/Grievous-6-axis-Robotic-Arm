@@ -12,8 +12,8 @@ This is a learning project. It isn't a product or a kit, and nothing here is for
 
 ![Yellow and blue six-axis robot arm turning on a dark background while it reaches, grips, stretches up, twists and folds](website/assets/img/arm-moving.webp)
 
-**Status: designed and simulated, not built yet.** The lift is calculated, no part
-has been test-printed, and the Arduino code hasn't run on a real board. Treat this
+**Status: designed and simulated, not built yet.** The lift and the strength of the
+main parts are calculated, no part has been test-printed, and the Arduino code hasn't run on a real board. Treat this
 as a design to study until the [timeline](website/data/timeline.json) says otherwise.
 
 ## The arm
@@ -23,14 +23,11 @@ as a design to study until the [timeline](website/data/timeline.json) says other
 | Axes | 6, plus a gripper |
 | Design load | 300 g (calculated) |
 | Reach | About 38 cm, from the centre of the base to the grip |
-| Printed parts | 29, about 810 g of plastic |
-| Weight | About 1.3 kg (estimate) |
+| Printed parts | 29, about 940 g of plastic |
+| Weight | About 1.5 kg without the electronics (estimate) |
 | Controller | 30-pin ESP32 DevKit, no servo driver board |
 | Power | 5 V 10 A adapter |
 | Parts cost | About ₹8,700 before printing and shipping, on 30 December 2026 |
-
-**[Build manual (PDF)](website/manual.pdf)**: 30 illustrated assembly steps, plus lessons on code, power, forces, CAD and
-3D printing. It hasn't been tested on a real build yet.
 
 The full list, with quantities, prices and shops, is in [PARTS.md](PARTS.md) and in the
 simulator under **Parts List**.
@@ -104,7 +101,6 @@ Open <http://localhost:8000>. There is nothing to build or install.
 | `website/data/timeline.json` | The timeline and status line on the home page |
 | `firmware/` | Arduino code for the ESP32 |
 | `cad/` | STEP files of the whole arm and each printed part |
-| `website/manual.pdf` | The assembly and learning manual |
 | `firmware/centre_servos/` | Sends a servo to its middle before it goes into the arm |
 | `PARTS.md` | Everything the design uses, with prices |
 | `simulator/original.html` | The simulator before the website's changes |

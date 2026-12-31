@@ -72,5 +72,5 @@ To use a 180° motor in the elbow, change its line in `arm_control.ino` to
 - Check the DS5160 box for an 18-tooth metal disc before buying one. It needs eight holes on a 24 mm circle.
 
 The 29 printed parts are in [`cad/printed-parts`](cad/printed-parts).
-Print the turntable hub, the turntable, the forearm casing and the base bearing ring (03, 04, 14 and 29) with 6 walls and 100% infill.
+Print the turntable hub, the turntable, the forearm casing, the palm and the base bearing ring (03, 04, 14, 25 and 29) with 6 walls and 100% infill.
 Everything else uses 4 walls and 40% infill.

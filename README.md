@@ -23,7 +23,7 @@ as a design to study until the [timeline](website/data/timeline.json) says other
 | Axes | 6, plus a gripper |
 | Design load | 300 g (calculated) |
 | Reach | About 38 cm, from the centre of the base to the grip |
-| Printed parts | 29, about 940 g of plastic |
+| Printed parts | 29, about 950 g of plastic |
 | Weight | About 1.5 kg without the electronics (estimate) |
 | Controller | 30-pin ESP32 DevKit, no servo driver board |
 | Power | 5 V 10 A adapter |
